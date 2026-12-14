@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simule seu carro | AcerteCar</title>
+<meta name="description" content="Negativado? Simule seu carro em 1 minuto e veja sua entrada na hora. Lojas em BH e SP.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AcerteCar">
+<meta property="og:title" content="Simule seu carro | AcerteCar">
+<meta property="og:description" content="Negativado? Simule seu carro em 1 minuto e veja sua entrada na hora. 🚗">
+<meta property="og:url" content="https://contemplacarnk-cell.github.io/SIMULA-O-DE-PROPOSTA/">
+<meta property="og:image" content="https://contemplacarnk-cell.github.io/SIMULA-O-DE-PROPOSTA/thumb.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://contemplacarnk-cell.github.io/SIMULA-O-DE-PROPOSTA/thumb.jpg">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="logo.jpg">
+<meta name="claude:search" content="Simulador de compra de carro da AcerteCar em etapas: dados, escolha de até 3 carros do estoque, entrada disponível, situação do nome, cálculo animado e proposta aprovada com entrada e prazos, seguido de agendamento de visita. Visual escuro com laranja. Atendimento e agendamento enviados pelo WhatsApp do consultor.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: cópia fiel do simulador AcerteCar. IDEA: funil de simulação. PICTURE: fotos dos clientes e dos carros. COLOUR/TYPE: #0a0a0a + laranja #e67a2a, Barlow Condensed itálico + Inter. LAYOUT: coluna de 480px, cabeçalho e rodapé fixos. */
+:root{--background:#0a0a0a;--foreground:#fafafa;--card:#151515;--card-2:#1e1e1e;--primary:#e67a2a;--primary-hover:#f68c36;--primary-glow:color-mix(in oklab,var(--primary) 35%,transparent);--primary-foreground:#110c09;--muted:var(--card-2);--muted-foreground:#a3a3a3;--border:#ffffff14;--input:#ffffff24;--bh:#2563eb;--bh-soft:color-mix(in oklab,var(--bh) 22%,transparent);--bh-text:#9bbeff;--carapicuiba:#f59e09;--carapicuiba-soft:color-mix(in oklab,var(--carapicuiba) 20%,transparent);--carapicuiba-text:#fbc959;--success:#28d469;--success-soft:color-mix(in oklab,var(--success) 16%,transparent);--warning:#f0bb3b;--warning-soft:color-mix(in oklab,var(--warning) 14%,transparent);--scrim:#0a0a0a;--sim-shadow:0 10px 30px -12px #000000b3;--sim-glow:0 0 0 2px var(--primary),0 10px 34px -6px var(--primary-glow);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--background);color:var(--foreground);font-family:Inter,ui-sans-serif,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit;text-decoration:none}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+h1,h2.disp,.disp{text-transform:uppercase;letter-spacing:.01em;font-family:"Barlow Condensed",Inter,sans-serif;font-style:italic;font-weight:800;line-height:.98;margin:0}
+h1{font-size:38px}.num{font-variant-numeric:tabular-nums;font-family:"Barlow Condensed",Inter,sans-serif;font-weight:800;line-height:1}
+.p{color:var(--primary)}.mut{color:var(--muted-foreground)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.shell{margin:0 auto;width:100%;max-width:480px;padding-bottom:224px}
+.hdr{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:30;width:100%;max-width:480px;background:color-mix(in oklab,var(--background) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.bar{height:4px;background:var(--muted)}.bar i{display:block;height:100%;background:var(--primary);box-shadow:0 0 12px var(--primary-glow);transition:width .5s}
+.hrow{display:flex;height:56px;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
+.hl{display:flex;align-items:center;gap:4px}.hl img{height:28px;width:auto;display:block}
+.bk{margin-left:-8px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}.bk svg{width:18px;height:18px}
+.et{font-size:12px;font-weight:600;color:var(--muted-foreground)}
+.carh{padding:0 16px 12px;display:grid;gap:12px}
+.carh h1{font-size:38px}.carh .sub{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--muted-foreground)}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cnt{font-size:22px}
+.sel-o{height:44px;flex-shrink:0;border-radius:999px;border:1px solid var(--border);background:var(--card);padding:0 12px;font-size:14px}
+.pills{display:flex;gap:8px;overflow-x:auto}
+.pill{border:1.5px solid var(--border);background:var(--card);min-height:44px;color:var(--foreground);border-radius:999px;padding:0 18px;font-weight:600;transition:.2s;flex-shrink:0;font-size:14px}
+.pill[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);box-shadow:0 6px 20px -8px var(--primary-glow)}
+.sim-bh{color:var(--bh-text);background:var(--bh-soft);border-color:color-mix(in oklab,var(--bh) 55%,transparent)}
+.sim-carapicuiba{color:var(--carapicuiba-text);background:var(--carapicuiba-soft);border-color:color-mix(in oklab,var(--carapicuiba) 55%,transparent)}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
+.tag-bh{background:var(--bh);color:#fff}.tag-carapicuiba{background:var(--carapicuiba);color:#201308}
+.glass{background:color-mix(in oklab,var(--scrim) 55%,transparent);backdrop-filter:blur(8px);color:var(--foreground);border:1px solid #ffffff2e}
+.scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,var(--scrim) 0%,color-mix(in oklab,var(--scrim) 70%,transparent) 38%,transparent 75%)}
+.topglow{background:radial-gradient(120% 340px at 50% 0%,color-mix(in oklab,var(--primary) 22%,transparent),transparent 70%)}
+.card{background:var(--card);border:1px solid var(--border);box-shadow:var(--sim-shadow);border-radius:22px;overflow:hidden}
+.selc{box-shadow:var(--sim-glow)!important;border-color:var(--primary)!important}
+main{display:grid;gap:24px}main.pad{padding:20px 16px 0}
+.enter{animation:sim-enter .25s ease-out both}.slide{animation:sim-slide .3s ease-out both}
+.stagger>*{animation:sim-rise .4s ease-out both}.stagger>:nth-child(2){animation-delay:60ms}.stagger>:nth-child(3){animation-delay:.12s}.stagger>:nth-child(4){animation-delay:.18s}.stagger>:nth-child(5){animation-delay:.24s}.stagger>:nth-child(n+6){animation-delay:.3s}
+.pop{animation:sim-pop .35s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes sim-enter{0%{opacity:0;transform:translate(18px)}to{opacity:1;transform:none}}
+@keyframes sim-slide{0%{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes sim-rise{0%{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes sim-pop{0%{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes sim-fall{0%{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+@keyframes pulse{0%,to{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin 1s linear infinite;display:inline-flex}
+</style>
+
+<div class="shell" id="shell">
+<header class="hdr" id="hdr">
+  <div class="bar"><i id="barFill" style="width:20%"></i></div>
+  <div class="hrow"><div class="hl"><button class="bk" id="back" aria-label="Voltar" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button><img src="logo.jpg" alt="AcerteCar"></div><span class="et" id="etapa">Etapa 1 de 5</span></div>
+  <div id="carHead"></div>
+</header>
+<div id="app"></div>
+</div>
+
+<style>
+.hero{position:relative;height:460px;overflow:hidden}
+.hero .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}.hero .ph.on{opacity:1}
+.hero .pp{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2}
+.hero .pp svg{width:16px;height:16px}
+.hero .tx{position:absolute;left:0;right:0;bottom:0;padding:0 16px 32px;display:grid;gap:12px}
+.hero .tx img{height:40px;width:auto}
+.hero h1{font-size:46px}
+.hero p{margin:0;font-size:16px;color:var(--muted-foreground)}
+.below{margin-top:-16px;padding:0 16px;display:grid;gap:24px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats .card{padding:12px 8px}.stats strong{display:block;font-size:26px;font-style:italic;color:var(--primary)}
+.stats span{font-size:11px;font-weight:500;line-height:1.2;color:var(--muted-foreground)}
+.form{padding:20px;display:grid;gap:16px}
+.form label{display:grid;gap:8px;font-size:14px;font-weight:600}
+.inp{height:56px;border-radius:12px;border:1px solid var(--input);background:var(--muted);padding:0 16px;font-size:16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s}
+.inp::placeholder{color:var(--muted-foreground)}.inp:focus-visible{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-glow)}
+.lock{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted-foreground);margin:0}.lock svg{width:14px;height:14px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.02em;white-space:normal;background:var(--primary);width:100%;min-height:56px;padding:0 12px;color:var(--primary-foreground);box-shadow:0 10px 28px -10px var(--primary-glow);border-radius:16px;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;font-style:italic;font-weight:800;text-align:center;transition:transform .15s,background .2s,box-shadow .2s}
+.cta:hover:not(:disabled){background:var(--primary-hover)}.cta:active:not(:disabled){transform:scale(.98)}
+.cta:disabled,.cta.dis{opacity:.4;box-shadow:none;pointer-events:none}
+.cta svg{width:20px;height:20px}
+.outline{color:var(--foreground);border:1px solid var(--border);box-shadow:none;background:transparent}.outline:hover{background:var(--card-2)!important}
+.whats{color:var(--success);border:2px solid var(--success);box-shadow:none;background:transparent}.whats:hover:not(:disabled){background:var(--success-soft)!important}
+.pulse{animation:pulse .35s ease-out}
+</style>
+
+<style>
+.cars{display:grid;gap:20px}
+.car{position:relative;transition:box-shadow .2s}
+.car .hit{position:absolute;inset:0;z-index:10;width:100%;height:100%}
+.car .hit:active~.media{transform:scale(.99)}
+.media{position:relative}
+.media img.cv{aspect-ratio:4/3;width:100%;object-fit:cover;display:block}
+.media .nm{position:absolute;left:0;right:0;bottom:0;padding:16px;pointer-events:none}
+.media h2{font-size:30px}
+.media .ver{margin:4px 0 0;font-size:14px;color:var(--muted-foreground)}
+.car .tl{position:absolute;left:12px;top:12px}
+.car .tr{position:absolute;right:12px;top:12px;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.car .br{position:absolute;right:12px;bottom:12px;z-index:20;display:flex;gap:8px}
+.ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}.ic svg{width:18px;height:18px}
+.badge{position:absolute;right:12px;top:48px;z-index:20;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--primary);color:var(--primary-foreground);box-shadow:0 0 0 3px var(--background),0 6px 18px var(--primary-glow)}
+.ebox{border-radius:16px;background:var(--muted);padding:12px}
+.ebox small{display:block;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted-foreground)}
+.ebox strong{display:block;margin-top:4px;font-size:28px;color:var(--primary)}
+.foot{position:fixed;bottom:0;left:50%;transform:translate(-50%);z-index:40;width:100%;max-width:480px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in oklab,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--border);display:grid;gap:12px}
+.foot.two{gap:8px}
+.slots{display:flex;align-items:center;justify-content:center;gap:12px}
+.slot{position:relative;width:48px;height:48px}
+.slot img,.slot .e{width:48px;height:48px;border-radius:50%;border:2px solid var(--primary);object-fit:cover;display:block}
+.slot .e.empty{border:2px dashed var(--border)}
+.slot .x{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--foreground);color:var(--background);display:flex;align-items:center;justify-content:center}
+.slot .x svg{width:14px;height:14px}
+.slot .x::after{content:"";position:absolute;inset:-10px}
+</style>
+
+<style>
+.choice{background:var(--card);width:100%;min-height:80px;color:var(--foreground);border:1.5px solid var(--border);border-radius:18px;padding:16px 18px;font-size:17px;font-weight:700;display:flex;gap:14px;text-align:left;white-space:normal;transition:border-color .2s,box-shadow .2s,transform .15s,background .2s}
+.choice:hover:not(:disabled){background:var(--card-2);border-color:color-mix(in oklab,var(--primary) 50%,transparent)}
+.choice:active:not(:disabled){border-color:var(--primary);transform:scale(.98)}
+.choice:disabled{opacity:.3;cursor:default}
+.col{flex-direction:column;align-items:flex-start}.mid{align-items:center}.between{justify-content:space-between}
+.cicon{background:var(--card-2);border-radius:14px;width:44px;height:44px;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;font-size:22px}
+.good{color:var(--success);background:var(--success-soft)}.warn{color:var(--warning);background:var(--warning-soft)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.list{display:grid;gap:12px}
+.hint{display:flex;gap:16px;padding:20px;border-color:color-mix(in oklab,var(--primary) 40%,transparent)}
+.hint span{font-size:36px}.hint p{margin:0;font-size:15px;line-height:1.6;color:var(--muted-foreground)}.hint b{display:block;margin-bottom:4px;font-size:18px;color:var(--foreground)}
+.fx{font-size:24px;font-style:italic}
+.sm{display:block;font-size:14px;font-weight:400;color:var(--muted-foreground)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .pill{display:inline-flex;align-items:center;gap:6px}.chips svg{width:16px;height:16px}
+</style>
+
+<style>
+.gauge{margin:0 auto;width:260px;text-align:center}
+.gauge svg{width:100%;display:block}
+.gauge .pc{margin:-8px 0 0;font-size:60px;font-style:italic}.gauge .pc span{font-size:24px;color:var(--primary)}
+.gauge .lb{margin:8px 0 0;font-size:20px;color:var(--muted-foreground)}
+.needle{transform-origin:100px 100px;transition:transform .12s linear}
+.chk{margin:0 auto;max-width:300px;padding:0;list-style:none;display:grid;gap:12px;text-align:left}
+.chk li{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--muted-foreground);transition:color .2s}.chk li.ok{color:var(--foreground)}
+.chk .dot{width:28px;height:28px;flex-shrink:0;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center}
+.chk li.ok .dot{border-color:var(--primary);background:var(--primary);color:var(--primary-foreground)}
+.chk .dot svg{width:16px;height:16px;stroke-width:3}.chk .dot .spin svg{width:14px;height:14px}
+.frase{display:flex;align-items:center;gap:16px;padding:16px;text-align:left}
+.frase img{width:64px;height:64px;flex-shrink:0;border-radius:16px;object-fit:cover}.frase p{margin:0;font-size:15px;font-weight:600;line-height:1.35}
+.prop .body{padding:16px;display:grid;gap:16px}
+.star{display:inline-flex;justify-self:start;border-radius:999px;background:var(--primary);color:var(--primary-foreground);padding:4px 12px;font-size:14px}
+.strike{display:block;font-size:14px;color:var(--muted-foreground);font-variant-numeric:tabular-nums;text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--primary) 80%,transparent);text-decoration-thickness:2px}
+.prop .ebox strong{font-size:34px;margin-top:2px}
+.save{margin:0;border-radius:999px;padding:8px 16px;text-align:center;font-size:14px;font-weight:700}
+.apr{display:grid;gap:12px;border-top:1px solid var(--border);padding-top:16px}
+.apr .ok{justify-self:start;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+.apr p{margin:0;font-size:14px;color:var(--muted-foreground)}
+.prz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prz span{border-radius:6px;border:1px solid color-mix(in oklab,var(--primary) 50%,transparent);background:var(--muted);padding:8px;text-align:center;font-size:14px;font-weight:600}
+</style>
+
+<style>
+.sh{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:24px}
+.sh .n{width:28px;height:28px;border-radius:50%;background:var(--primary);color:var(--primary-foreground);display:flex;align-items:center;justify-content:center;font-size:16px;font-style:normal}
+.loja{position:relative;display:block;width:100%;text-align:left;transition:transform .15s}.loja:active{transform:scale(.98)}
+.loja .ph{position:relative;height:160px}.loja .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.loja .gl{height:112px;display:flex;align-items:center;justify-content:center;background:var(--muted);color:var(--primary)}.loja .gl svg{width:56px;height:56px}
+.loja .tx{padding:16px}.loja .tx.abs{position:absolute;left:0;right:0;bottom:0}
+.loja .nm{display:block;font-size:28px}
+.loja .ad{margin-top:4px;display:flex;align-items:flex-start;gap:6px;font-size:12px;color:var(--muted-foreground)}.loja .ad svg{width:14px;height:14px;margin-top:2px;color:var(--primary)}
+.lbadge{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--primary-foreground);box-shadow:0 0 0 3px var(--background),0 6px 18px var(--primary-glow)}.lbadge svg{width:20px;height:20px}
+.cal{padding:8px}
+.calh{display:flex;height:44px;align-items:center;justify-content:space-between;padding:0 4px}
+.calh b{font-size:14px;font-weight:600;text-transform:capitalize}
+.nav{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}.nav:disabled{opacity:.3;cursor:default}.nav svg{width:16px;height:16px}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;gap:2px}
+.wd{height:32px;display:flex;align-items:center;font-size:12px;color:var(--muted-foreground)}
+.day{--c:min(2.75rem,calc((100vw - 82px)/7));width:var(--c);height:var(--c);border-radius:12px;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+.day:not(:disabled):hover{background:var(--card-2)}.day:disabled{opacity:.25;cursor:default}
+.day.today{box-shadow:inset 0 0 0 2px var(--primary)}.day.on{background:var(--primary)!important;color:var(--primary-foreground);box-shadow:0 6px 18px -6px var(--primary-glow)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.g3 .pill{font-size:20px;padding:0}
+.done{display:grid;gap:24px;text-align:center;padding-bottom:16px}
+.big{width:96px;height:96px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--primary);color:var(--primary-foreground);box-shadow:0 0 0 10px var(--primary-glow)}.big svg{width:56px;height:56px;stroke-width:3}
+.done .dt{margin:0;font-size:18px;font-weight:600;text-transform:capitalize;color:var(--muted-foreground)}
+.done .hr{margin:4px 0 0;font-size:88px;color:var(--primary)}
+.done .card{text-align:left}.done .ph{position:relative;height:160px}.done .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.done .in{padding:20px;display:grid;gap:12px}.done .in .disp{font-size:28px;margin:0}
+.done .ad{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--muted-foreground);margin:0}.done .ad svg{width:20px;height:20px;color:var(--primary)}
+.done .last{margin:0;color:var(--muted-foreground)}
+.step1{display:grid;gap:12px}.step1 p{margin:0;font-size:18px;font-weight:600}
+.confetti{pointer-events:none;position:fixed;inset:0;z-index:40;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:8px;height:14px;border-radius:2px;animation:sim-fall 2.2s ease-in forwards}
+</style>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:#000000b3;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{position:relative;width:100%;max-width:460px;max-height:90dvh;overflow-y:auto;background:var(--background);border:1px solid var(--border);border-radius:16px;padding:24px;display:grid;gap:16px;animation:sim-pop .2s ease-out both}
+.dlg .cl{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted-foreground)}.dlg .cl svg{width:16px;height:16px}
+.dlg h3{margin:0;font-size:18px;font-weight:600;padding-right:32px}.dlg .ds{margin:4px 0 0;font-size:14px;color:var(--muted-foreground)}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:12px}.gal::-webkit-scrollbar{display:none}
+.gal img{flex:0 0 100%;width:100%;aspect-ratio:4/3;object-fit:contain;scroll-snap-align:center;background:var(--card-2)}
+.gnav{display:flex;align-items:center;justify-content:space-between}
+.gnav button{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center}.gnav button:disabled{opacity:.3}.gnav svg{width:18px;height:18px}
+.det p{margin:0}.det .d{white-space:pre-line;font-size:14px;color:var(--muted-foreground);line-height:1.55}
+.det dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}.det dt{font-size:12px;color:var(--muted-foreground)}.det dd{margin:0;font-weight:600}
+.tut h3{font-size:38px;color:var(--primary);text-transform:uppercase;font-family:"Barlow Condensed",Inter,sans-serif;font-style:italic;font-weight:800;line-height:.98}
+.tut ol{list-style:none;margin:0;padding:12px 0;display:grid;gap:20px;font-size:16px;font-weight:600}.tut li{display:flex;gap:12px;align-items:flex-start}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:70;max-width:calc(100% - 32px);background:var(--card-2);border:1px solid var(--border);color:var(--foreground);padding:12px 16px;border-radius:12px;font-size:14px;box-shadow:var(--sim-shadow);animation:sim-pop .2s ease-out both}
+.toast.err{border-color:color-mix(in oklab,#ef4444 60%,transparent)}
+</style>
+
+<div id="layer"></div>
+
+<script>
+{
+/* ================= CONFIGURAÇÃO ================= */
+/* COLABORADORES (links de afiliado): cada um usa o link do simulador + #codigo, ex.: .../NbWofs3VUUvFvHE1eYbwud#joao
+   codigo: só letras minúsculas, números e hífen. whats: 55 + DDD + número. Sem # (ou código desconhecido) = Gabriel. */
+const COLABS = {
+  gabriel: {nome:'Gabriel', whats:'5511966445847'},
+  anik: {nome:'Anik', whats:'5511920610125'}
+};
+const COLAB_CODIGO = (()=>{ const h=decodeURIComponent((location.hash||'').slice(1)).trim().toLowerCase(); return COLABS[h]?h:'gabriel'; })();
+const COLAB = COLABS[COLAB_CODIGO];
+const WHATS = COLAB.whats, DONO = COLAB.nome;
+const WHATS_TXT = (n=>{const d=n.replace(/^55/,''); return `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;})(WHATS);
+const JANELA_DIAS = 2; // agendamento: hoje + 2 dias (igual ao original)
+const PRAZOS = [24,48,60,100];
+const FRASES = ['Mais de 3.500 clientes com o sonho realizado','12 anos de mercado','Ecossistema com mais de 50 profissionais qualificados','Atendemos em todo o Brasil','Entrega grátis'];
+const FERIADOS = ['2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-19','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04'];
+const LOJAS = [
+ {loja:'bh',nome:'Belo Horizonte',endereco:'Av. João Samaha, 700, São João Batista, Belo Horizonte/MG',maps:'https://www.google.com/maps/search/?api=1&query=Av.%20Jo%C3%A3o%20Samaha%2C%20700%2C%20S%C3%A3o%20Jo%C3%A3o%20Batista%2C%20Belo%20Horizonte%2FMG',hours:{weekday:['09:00','19:00'],saturday:['09:00','13:00'],sunday:null},bloq:[...FERIADOS,'2026-12-08']},
+ {loja:'carapicuiba',nome:'Carapicuíba (SP)',endereco:'Av. Gov. Mário Covas, 69, Jardim Pignatary, Carapicuíba/SP',maps:'https://www.google.com/maps/search/?api=1&query=Av.%20Gov.%20M%C3%A1rio%20Covas%2C%2069%2C%20Jardim%20Pignatary%2C%20Carapicu%C3%ADba%2FSP',hours:{weekday:['09:00','18:00'],saturday:['09:00','15:00'],sunday:null},bloq:FERIADOS}
+];
+const FAIXAS_MENOS = [['ate_1000','Até R$ 1.000'],['ate_2000','Até R$ 2.000'],['ate_3000','Até R$ 3.000'],['ate_5000','Até R$ 5.000']];
+const FAIXAS_MAIS = [['ate_10000','Até R$ 10.000'],['ate_15000','Até R$ 15.000'],['ate_20000','Até R$ 20.000'],['mais_20000','Mais de R$ 20.000']];
+/* Estoque (cópia de 10/12/2026). e = entrada do catálogo, ep = entrada da proposta, pa = parcela catálogo, f = nº de fotos */
+const CARROS = [
+ {n:'Toyota Corolla',v:'GLI 1.8',a:2018,km:110000,p:85000,l:'carapicuiba',cor:'BRANCO',cb:'Automático',pt:null,e:7557,ep:6708,pa:1113,f:3,dc:'Conforto, Tecnologia em uma Sedan Elegante.',d:'O Toyota Corolla GLi 1.8 CVT de 2018 é uma das opções mais populares do sedan no mercado brasileiro, conhecido por sua confiabilidade e eficiência.'},
+ {n:'Hyundai HB20',v:'10M EVOLUTI',a:2021,km:94266,p:65000,l:'carapicuiba',cor:'BRANCA',cb:'Manual',pt:null,e:5922,ep:5069,pa:870,f:3,dc:'HATCH 1.0 completo, moderno e econômico — pronta-entrega, garanta já!',d:'Com motor 1.0 flex e câmbio manual, o HB20 Evolution oferece excelente desempenho com baixo consumo, ideal para o dia a dia.\nSeu design é arrojado, com linhas marcantes e acabamento refinado.\nO interior traz central multimídia com tela touchscreen, Bluetooth, Apple CarPlay e Android Auto, além de ar-condicionado, direção elétrica, vidros e travas elétricas e volante multifuncional.\nSegurança também é destaque, com airbags, controle de estabilidade e assistente de partida em rampa.\nUm carro completo, confiável e com o padrão de qualidade Hyundai.'},
+ {n:'Volkswagen Gol',v:'1.0 Mi Total Flex 8V',a:2015,km:156613,p:42900,l:'bh',cor:'BRANCO',cb:'Manual',pt:null,e:4287,ep:3470,pa:628,f:3,dc:'Um hatch prático para acompanhar sua rotina.',d:'Procurando um carro para o dia a dia?\nEste Volkswagen Gol 1.0 Mi Total Flex 8V, ano 2015, tem câmbio manual e carroceria de 4 portas, oferecendo praticidade para a rotina e espaço para levar a família ou os amigos.'},
+ {n:'Volkswagen Polo',v:'1.0 MPI',a:2024,km:65778,p:73900,l:'bh',cor:'PRATA',cb:'Manual',pt:null,e:6467,ep:5652,pa:951,f:4,dc:'moderno, econômico e confortável, com ótimo desempenho para o dia a dia',d:'Polo MPI 1.0 2024  moderno, econômico e confortável, com ótimo desempenho para o dia a dia.\nUm hatch versátil, espaçoso e com excelente custo-benefício.'},
+ {n:'Chevrolet Cruze',v:'1.4 Turbo LT 16V Flex',a:2019,km:88500,p:85900,l:'bh',cor:'PRETO',cb:'Automático',pt:4,e:7557,ep:6747,pa:1113,f:3,dc:'Sedan turbo: potência, conforto e espaço de sobra 🚀',d:'O Chevrolet Cruze 1.4 Turbo LT 2019 é a escolha certa pra quem quer um sedan completo, com cara de carro grande e aquele conforto que faz diferença no dia a dia.\nIdeal pra família, pra quem roda bastante ou pra quem simplesmente gosta de dirigir bem, cercado de tecnologia e segurança.\n\nO coração dele é o motor 1.4 Turbo Flex, que une a economia de um motor pequeno com a força do turbo — resposta rápida nas retomadas e fôlego de sobra na estrada, sem pesar no consumo.\nCom câmbio automático, central multimídia e um interior espaçoso e bem acabado, cada trajeto vira um passeio tranquilo, seja na correria da cidade ou na viagem de fim de semana.\n\nPorta-malas generoso, dirigibilidade segura e um acabamento que impressiona: o Cruze entrega um pacote difícil de achar na faixa dele.\nUm sedan pra rodar com conforto, estilo e tranquilidade por muitos quilômetros.'},
+ {n:'Volkswagen Virtus',v:'TSI 1.0 Flex',a:2023,km:111000,p:87900,l:'carapicuiba',cor:'PRETO',cb:'Automático',pt:null,e:7557,ep:6751,pa:1113,f:3,dc:'sedan moderno, confortável e econômico',d:'**Virtus TSI 1.0 Flex 12V Aut.\n2023** — sedan moderno, confortável e econômico, com motor turbo que entrega ótimo desempenho.\nEspaçoso e versátil, ideal para quem busca conforto e tecnologia no dia a dia.'},
+ {n:'Fiat Uno',v:'Mille Way Economy 1.0 Flex',a:2009,km:null,p:25000,l:'carapicuiba',cor:'AZUL',cb:'Manual',pt:2,e:3472,ep:2676,pa:507,f:3,dc:'Econômico, ágil e fácil de manter no dia a dia ⛽',d:'Se você procura um primeiro carro ou um modelo prático pra encarar a cidade todo dia, o Fiat Uno Mille Way Economy 2009 é uma escolha certeira.\nCompacto, leve e descomplicado, ele foi feito pra quem valoriza praticidade e quer rodar tranquilo, seja pro trabalho, pros estudos ou pra resolver a vida.\n\nCom o motor 1.0 Flex, entrega aquela economia de combustível que faz diferença no fim do mês, rodando com gasolina ou etanol.\nÉ esperto pra se virar no trânsito, fácil de estacionar em qualquer vaga apertada e tem a manutenção mais tranquila que existe — peças acessíveis e mecânica que qualquer um conhece.\n\nNo fim das contas, poucos carros oferecem um custo-benefício tão honesto.\nO Uno é sinônimo de confiança: resistente, durável e pronto pra te acompanhar por muitos quilômetros.\nUm clássico que continua fazendo todo sentido.'},
+ {n:'Ford Focus',v:'1.6 SE',a:2015,km:199630,p:54900,l:'carapicuiba',cor:'PRATA',cb:'Manual',pt:4,e:5104,ep:4304,pa:749,f:3,dc:'Hatch potente, confortável e com acabamento premium 🚗',d:'O Ford Focus 1.6 SE 2015 é pra quem não abre mão de dirigir bem: um hatch médio com porte de carro grande, estável, seguro e com aquele acabamento refinado que faz diferença no dia a dia.\nIdeal pra quem quer conforto, espaço e uma experiência de direção acima da média.\n\nCom o motor 1.6, ele une desempenho e economia na medida certa, entregando boas retomadas na cidade e tranquilidade na estrada.\nO interior é espaçoso e bem montado, com bancos revestidos em couro e uma posição de dirigir que transforma qualquer trajeto em prazer.\n\nDirigibilidade de respeito, conforto de carro grande e um visual que não envelhece: o Focus entrega um pacote difícil de achar na faixa dele.\nUm carro pra quem valoriza dirigir com segurança e estilo por muitos quilômetros.'},
+ {n:'Volkswagen Fox',v:'City 1.0',a:2005,km:null,p:22900,l:'bh',cor:'PRETO',cb:'Manual',pt:4,e:3472,ep:2627,pa:507,f:3,dc:'Compacto, econômico e perfeito pra cidade 🚗',d:'O Volkswagen Fox City 1.0 2005 é o compacto ideal pra quem quer praticidade e economia no dia a dia.\nCom o espaço interno que surpreende pro tamanho e aquela facilidade de dirigir e estacionar, é perfeito pra primeiro carro, pra cidade ou pra quem quer um VW confiável gastando pouco.\n\nO motor 1.0 é econômico de verdade, e o Fox carrega a engenharia alemã que garante robustez e durabilidade.\nLeve no trânsito, com boa posição de dirigir e porta-malas versátil, ele entrega o que o motorista urbano mais precisa: simplicidade, baixo consumo e manutenção tranquila.\n\nÉ um dos compactos mais queridos da Volkswagen, com custo-benefício difícil de bater.\nEconômico, resistente e fácil de cuidar — o tipo de carro que acompanha você por muitos quilômetros sem susto.'},
+ {n:'Volkswagen Gol',v:'1.0 Mi Total Flex 8V',a:2013,km:null,p:32000,l:'bh',cor:'PRETO',cb:'Manual',pt:4,e:3472,ep:2631,pa:507,f:3,dc:'O queridinho do Brasil: econômico, prático e fácil de revender 🚗',d:'O Volkswagen Gol 1.0 2013 é a definição de carro prático pro dia a dia: o hatch mais vendido do Brasil por anos, com aquela fama de robusto, econômico e descomplicado.\nIdeal pra quem busca o primeiro carro, pra trabalhar na cidade ou pra ter um veículo confiável sem dor de cabeça.\n\nEquipado com o motor 1.0 Total Flex, ele entrega uma economia de combustível excelente, rodando com gasolina ou etanol, e tem a manutenção mais barata e simples que existe — peças em qualquer lugar e mecânica que todo mundo conhece.\nÁgil no trânsito, fácil de estacionar e com aquele espaço interno que fez a fama do Gol.\n\nPoucos carros oferecem um custo-benefício tão seguro: além de econômico, o Gol é um dos modelos que mais seguram o valor na hora de revender.\nUm companheiro confiável pra rodar tranquilo por muitos quilômetros.'},
+ {n:'Volkswagen T- Cross',v:'Sense 200 TSI 1.0 Flex',a:2021,km:74000,p:90000,l:'carapicuiba',cor:'PRETO',cb:'Automático',pt:null,e:7557,ep:6705,pa:1113,f:3,dc:'Um SUV confortável e versátil para o dia a dia',d:'Espaço, conforto e praticidade para acompanhar sua rotina!\nEste Volkswagen T-Cross Sense 200 TSI 2021 vem equipado com motor turbo e câmbio automático, uma combinação que deixa cada trajeto mais agradável.'},
+ {n:'Hyundai I30',v:'2.0',a:2012,km:210467,p:47500,l:'carapicuiba',cor:'PRATA',cb:'Automático',pt:null,e:4559,ep:3755,pa:668,f:3,dc:'Esportivo, confortável e potente — um hatch completo com excelente desempenho.',d:'O i30 2.0 2012 é um hatch que entrega desempenho, conforto e muita estabilidade ao dirigir.\nEquipado com motor 2.0, oferece respostas rápidas, ótima retomada e uma condução firme, ideal tanto para a cidade quanto para a estrada.\nO interior é espaçoso e bem-acabado, com bancos confortáveis, ar-condicionado, direção elétrica, sistema de som e excelente posição de dirigir.\nO isolamento acústico e a suspensão equilibrada garantem conforto mesmo em viagens mais longas.\nCom visual moderno, boa segurança e mecânica confiável, o i30 é perfeito para quem busca um hatch robusto, potente e com pegada mais esportiva, sem abrir mão do conforto.'},
+ {n:'Fiat Punto',v:'ATTRACTIVE 1.4 FIRE',a:2013,km:100996,p:41900,l:'carapicuiba',cor:'PRATA',cb:'Manual',pt:null,e:4287,ep:3438,pa:628,f:3,dc:'Econômico, confortável e estiloso — um hatch completo com ótimo custo-benefício.',d:'O Punto Attractive 1.4 2013 combina design moderno com economia e conforto para o dia a dia.\nEquipado com motor 1.4 Fire flex, entrega desempenho equilibrado, manutenção acessível e consumo eficiente, sendo ideal para uso urbano.\nO interior oferece bom espaço interno, direção hidráulica, ar-condicionado, vidros elétricos e um acabamento agradável para a categoria, garantindo conforto tanto para o motorista quanto para os passageiros.\nCom visual marcante, dirigibilidade leve e mecânica confiável, é uma excelente opção para quem busca um hatch prático, econômico e com estilo, perfeito para rotina e pequenas viagens.'},
+ {n:'Volkswagen Golf',v:'GTI 1.8',a:2004,km:202923,p:37000,l:'carapicuiba',cor:'PRETO',cb:'Automático',pt:null,e:3742,ep:2926,pa:547,f:3,dc:'Golf GTI variante esportivo do popular hatchback.',d:'O Volkswagen Golf GTI 1.8 Turbo 2004 é um dos hatches esportivos mais icônicos dos anos 2000 no Brasil, conhecido por unir desempenho forte com conforto e acabamento acima da média da época.'},
+ {n:'Hyundai HB20',v:'C.Style/C.Plus 1.6',a:2017,km:85640,p:63900,l:'bh',cor:'MARROM',cb:'Automático',pt:null,e:5922,ep:5081,pa:870,f:4,dc:'Compacto, confortável e com ótimo desempenho',d:'**Hyundai HB20 C.Style/C.Plus 1.6 2017**\nCompacto, confortável e com ótimo desempenho.\nMotor 1.6 que entrega agilidade no dia a dia e segurança para pegar estrada, além de bom espaço interno e excelente custo-benefício.'},
+ {n:'Chevrolet Celta',v:'Spirit/ LT 1.0',a:2012,km:150201,p:36000,l:'carapicuiba',cor:'PRATA',cb:'Manual',pt:null,e:3742,ep:2896,pa:547,f:4,dc:'Econômico, ágil e com manutenção acessível.',d:'Econômico, ágil e com manutenção acessível.\nUm carro prático para o dia a dia, com ótimo custo-benefício e tudo o que você precisa para rodar com tranquilidade.'},
+ {n:'Hyundai HB20',v:'CONFORT STYLE',a:2016,km:null,p:48500,l:'carapicuiba',cor:'MARROM',cb:null,pt:null,e:4559,ep:3757,pa:668,f:3,dc:'Econômico, confortável e moderno — perfeito para o dia a dia com ótimo custo-benefício.',d:'O HB20 Comfort Style 1.0 2016 é a escolha ideal para quem busca economia, conforto e praticidade.\nEquipado com motor 1.0 flex eficiente, entrega bom desempenho urbano e excelente consumo de combustível, sendo perfeito para o uso diário.\nA versão Comfort Style oferece acabamento diferenciado, ar-condicionado, direção confortável, vidros elétricos, sistema de som e um interior bem distribuído, garantindo conforto para motorista e passageiros.\nCompacto por fora e espaçoso por dentro, é um hatch confiável, de manutenção acessível e muito valorizado no mercado.\nUma ótima opção para quem quer economia sem abrir mão do conforto.'},
+ {n:'Jeep Compass',v:'2.0',a:2017,km:92237,p:86000,l:'carapicuiba',cor:'PRATA',cb:'Automático',pt:null,e:7557,ep:6729,pa:1113,f:3,dc:'Jeep Compass 2.0 🚙✨  Elegância, potência e presença em cada detalhe',d:'Para quem busca conforto, tecnologia, segurança e desempenho em um único veículo, o Jeep Compass 2.0 é a escolha perfeita.\n\nCom design imponente, acabamento sofisticado e uma dirigibilidade incrível, ele entrega tudo o que você precisa para transformar cada viagem em uma experiência única.\nSeja para o dia a dia ou para pegar a estrada, o Compass oferece potência, espaço e muito conforto para toda a família.\n\n🔥 Motor 2.0\n🔥 Design moderno e marcante\n🔥 Central multimídia completa\n🔥 Excelente espaço interno\n🔥 Segurança e tecnologia de ponta'},
+ {n:'Chevrolet Astra',v:'ADVANTAGE 2.0',a:2009,km:128796,p:36000,l:'bh',cor:'PRATA',cb:'Automático',pt:null,e:3742,ep:2913,pa:547,f:2,dc:'Potente, confortável e espaçoso — um clássico com ótimo desempenho no dia a dia.',d:'O Astra 2.0 2008-2009 oferece uma condução confortável, com bom espaço interno e posição de dirigir agradável.\nÉ um carro firme, estável e conhecido pela robustez, ideal para quem gosta de segurança e confiabilidade ao rodar.\n\nO motor 2.0 entrega boa potência para cidade e estrada, enquanto o câmbio automático traz praticidade e suavidade.\nO consumo é equilibrado para a categoria, e o carro responde bem em diferentes situações.\nO espaço interno e o porta-malas atendem muito bem famílias e quem precisa de versatilidade.\n\nÉ ideal para quem busca um carro forte, confortável e com excelente custo-benefício.'}
+].map((c,i)=>({...c,id:i}));
+
+/* ================= UTILIDADES ================= */
+const I = {
+ cam:'<svg class="i" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></svg>',
+ info:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>',
+ check:'<svg class="i" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
+ x:'<svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+ left:'<svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>',
+ right:'<svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>',
+ pin:'<svg class="i" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>',
+ map:'<svg class="i" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></svg>',
+ lock:'<svg class="i" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+ pause:'<svg class="i" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></svg>',
+ play:'<svg class="i" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg>',
+ calp:'<svg class="i" viewBox="0 0 24 24"><path d="M16 19h6"/><path d="M16 2v4"/><path d="M19 16v6"/><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"/><path d="M3 10h18"/><path d="M8 2v4"/></svg>',
+ car:'<svg class="i" viewBox="0 0 24 24"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>',
+ load:'<span class="spin"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></span>'
+};
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const R$ = v => `R$ ${Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:0})}`;
+const title = s => (s||'').toLocaleLowerCase('pt-BR').replace(/(^|\s)\S/g,t=>t.toLocaleUpperCase('pt-BR'));
+const mask = a => { const t=a.replace(/\D/g,'').slice(0,11); return t.length>2?`(${t.slice(0,2)}) ${t.slice(2,t.length>10?7:6)}${t.length>6?'-'+t.slice(t.length>10?7:6):''}`:t; };
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const faixaH = (d,h) => d.getDay()===0?h.sunday:d.getDay()===6?h.saturday:h.weekday;
+const wa = t => `https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
+const foto = (c,j=0) => `f/${c.id}_${j}.jpg`;
+const economia = c => Math.max(0,c.e-c.ep);
+const hoje = new Date(); hoje.setHours(0,0,0,0);
+const maxD = new Date(hoje); maxD.setDate(maxD.getDate()+JANELA_DIAS);
+const diaOk = (d,l) => d>=hoje && d<=maxD && !l.bloq.includes(ymd(d)) && !!faixaH(d,l.hours);
+function horarios(d,l){ const f=faixaH(d,l.hours); if(!f) return []; const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b;}; const n=new Date(); const min=ymd(d)===ymd(n)?n.getHours()*60+n.getMinutes()+60:0; const o=[]; for(let x=m(f[0]);x<m(f[1]);x+=30) if(x>=min) o.push(`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`); return o; }
+
+/* ================= ESTADO ================= */
+const S = {d:1,nome:'',tel:'',email:'',sel:[],loja:'todas',ordem:'menor',ent:null,faixa:null,situ:null,det:['negativado'],prog:0,ag:{l:null,data:null,per:null,hora:null,mes:null},done:null,tutVisto:false,heroIdx:0,heroPlay:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const app=document.getElementById('app'), layer=document.getElementById('layer'), carHead=document.getElementById('carHead');
+let heroTimer=null, progTimer=null, overlay=null;
+
+function toast(msg,err){ const t=document.createElement('div'); t.className='toast'+(err?' err':''); t.textContent=msg; document.body.appendChild(t); setTimeout(()=>t.remove(),3000); }
+function resumo(){
+  const fx=[...FAIXAS_MENOS,...FAIXAS_MAIS].find(f=>f[0]===S.faixa);
+  const nums=['1️⃣','2️⃣','3️⃣'];
+  const carros=S.sel.map(id=>CARROS[id]).map((c,k)=>`${nums[k]} *${c.n} ${c.v} ${c.a}*\n      📍 ${c.l==='bh'?'Belo Horizonte':'Carapicuíba'} · 💵 Entrada: *${R$(c.ep)}*`).join('\n');
+  const nomesDet={negativado:'Negativado',score_baixo:'Score baixo',restricao:'Restrição'};
+  const extras=S.det.filter(x=>x!=='negativado').map(x=>nomesDet[x]);
+  const sit = S.situ==='limpo'?'✅ Nome limpo':S.situ==='negativado'?`⚠️ Negativado${extras.length?' · '+extras.join(', '):''}`:'';
+  return `👤 *Nome:* ${S.nome.trim()}\n📱 *WhatsApp:* ${S.tel}\n📧 *E-mail:* ${S.email.trim()}`+(fx?`\n💰 *Entrada disponível:* ${fx[1]}`:'')+(sit?`\n📋 *Situação:* ${sit}`:'')+(carros?`\n\n🚗 *Carros escolhidos:*\n${carros}`:'');
+}
+const msgWhats = () => `Olá, ${DONO}! 👋\nFiz a simulação na *AcerteCar* e quero falar sobre a minha proposta. 🚘✨\n\n${resumo()}\n\nAguardo seu contato! 🙏`;
+const msgAgenda = () => { const a=S.ag; return `Olá, ${DONO}! 👋\nQuero confirmar minha visita na *AcerteCar*. ✅\n\n🏢 *Unidade:* ${a.l.nome}\n📌 *Endereço:* ${a.l.endereco}\n📅 *Data:* ${a.data.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}\n⏰ *Horário:* ${a.hora}\n\n${resumo()}\n\nAté breve! 🤝`; };
+
+/* ================= RENDER ================= */
+function chrome(){
+  const et=Math.min(5,Math.max(1,S.d));
+  document.getElementById('barFill').style.width=`${et/5*100}%`;
+  document.getElementById('etapa').textContent=`Etapa ${et} de 5`;
+  document.getElementById('back').style.display = S.d>1&&S.d!==5&&S.d!==8 ? '' : 'none';
+  carHead.innerHTML = S.d===2 ? carHeader() : '';
+  requestAnimationFrame(()=>{ document.getElementById('shell').style.paddingTop = Math.ceil(document.getElementById('hdr').getBoundingClientRect().height)+'px'; });
+}
+function carHeader(){
+  const n=S.sel.length, txt=n===0?'Escolha até 3 carros':n===3?'Pronto! 3 escolhidos ✅':`Pode escolher mais ${3-n}`;
+  return `<div class="carh"><div><h1>Escolha até 3 carros</h1><p class="sub">Toque no carro para selecionar</p></div>
+  <div class="crow"><p class="disp cnt slide ${n===3?'p':''}" aria-live="polite" style="margin:0">${txt}</p>
+  <select class="sel-o" id="ordem" aria-label="Ordenar por preço"><option value="menor" ${S.ordem==='menor'?'selected':''}>Menor preço</option><option value="maior" ${S.ordem==='maior'?'selected':''}>Maior preço</option></select></div>
+  <div class="pills">${[['todas','Todas'],['bh','BH'],['carapicuiba','Carapicuíba']].map(([k,t])=>`<button class="pill ${k!=='todas'&&S.loja!==k?'sim-'+k:''}" data-loja="${k}" aria-pressed="${S.loja===k}">${t}</button>`).join('')}</div></div>`;
+}
+const tagLoja = l => `<span class="tag tag-${l}">📍 ${l==='bh'?'BH':'Carapicuíba'}</span>`;
+const media = (c,extra='') => `<div class="media"><img class="cv" src="${foto(c)}" alt="${esc(title(c.n))}" loading="lazy"><div class="scrim"></div><div class="nm"><h2 class="disp">${esc(c.n)}</h2><p class="ver">${esc(c.v)} · ${c.a} · ${Number(c.km||0).toLocaleString('pt-BR')} km</p></div>${extra}</div>`;
+
+function render(){
+  clearInterval(heroTimer); clearInterval(progTimer);
+  chrome();
+  let h='', foot='';
+  if(S.d===1){
+    h=`<section class="hero" aria-label="Clientes AcerteCar">${['c1.jpg','c2.jpg','c3.jpg'].map((s,i)=>`<img class="ph ${i===S.heroIdx?'on':''}" src="${s}" alt="${i===S.heroIdx?'Cliente AcerteCar recebendo o carro':''}">`).join('')}<div class="scrim"></div>
+      <button class="pp glass" id="heroPP" aria-label="${S.heroPlay?'Pausar fotos':'Tocar fotos'}">${S.heroPlay?I.pause:I.play}</button>
+      <div class="tx"><img src="logo.jpg" alt="AcerteCar"><h1><span class="p">Negativado?</span> Simule seu carro em 1 minuto</h1><p>Escolha os carros e veja sua entrada na hora.</p></div></section>
+      <div class="below"><div class="stats stagger">${[['+3.500','clientes realizados'],['12 anos','de mercado'],['BH e SP','lojas físicas']].map(([a,b])=>`<div class="card"><strong class="num">${a}</strong><span>${b}</span></div>`).join('')}</div>
+      <form class="card form" id="f1"><label><span>Nome</span><input class="inp" id="nome" autocomplete="name" placeholder="Seu nome completo" value="${esc(S.nome)}" required></label>
+      <label><span>E-mail</span><input class="inp" id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" value="${esc(S.email)}" required></label>
+      <label><span>WhatsApp</span><input class="inp" id="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="${esc(S.tel)}" required></label>
+      <button class="cta" type="submit" id="go" ${ok1()?'':'disabled'}>Começar minha simulação →</button>
+      <p class="lock">${I.lock} Seus dados ficam só com a gente.</p></form>
+      <button class="cta outline" id="soAgendar">📅 Só quero agendar minha visita</button></div>`;
+  }
+  if(S.d===2){
+    const lista=CARROS.filter(c=>S.loja==='todas'||c.l===S.loja).sort((a,b)=>S.ordem==='menor'?a.p-b.p:b.p-a.p);
+    h=`<p class="mut" style="margin:0;font-size:14px">Pode escolher qualquer modelo, mesmo estando negativado.</p><div class="cars stagger">`+lista.map(c=>{const o=S.sel.indexOf(c.id)+1;return `<article class="card car ${o?'selc':''}">
+      <button class="hit" data-car="${c.id}" aria-pressed="${!!o}" aria-label="${o?'Remover':'Selecionar'} ${esc(title(c.n))}"></button>
+      ${media(c,`<div class="tl">${tagLoja(c.l)}</div><span class="tr glass">${R$(c.p)}</span><div class="br"><button class="ic glass" data-fotos="${c.id}" aria-label="Fotos de ${esc(title(c.n))}">${I.cam}</button><button class="ic glass" data-det="${c.id}" aria-label="Detalhes de ${esc(title(c.n))}">${I.info}</button></div>`)}
+      ${o?`<span class="badge num pop">${o}</span>`:''}
+      <div style="padding:12px"><div class="ebox"><small>Entrada a partir de</small><strong class="num">${R$(c.e)}</strong></div></div></article>`;}).join('')+`</div>`+(lista.length?'':'<p class="mut" style="padding:48px 0;text-align:center">Nenhum carro disponível nessa loja.</p>');
+    const n=S.sel.length;
+    foot=`<div class="foot"><div class="slots">${[0,1,2].map(k=>{const c=CARROS[S.sel[k]];return c?`<div class="slot pop"><img src="${foto(c)}" alt="${esc(title(c.n))}"><button class="x" data-car="${c.id}" aria-label="Remover ${esc(title(c.n))}">${I.x}</button></div>`:'<div class="slot"><span class="e empty"></span></div>';}).join('')}</div>
+      <button class="cta ${n?'pulse':''}" id="go" ${n?'':'disabled'}>${n?`CONTINUAR COM ${n} ${n===1?'CARRO':'CARROS'} →`:'Escolha pelo menos 1 carro'}</button></div>`;
+  }
+  if(S.d===3){
+    h=`<h1>Quanto você tem de <span class="p">entrada?</span></h1>
+    <div class="card hint"><span aria-hidden="true">🤝</span><p><b>Sua entrada é muito importante.</b>Quanto mais você tiver, melhores podem ser suas condições. Seja sincero: estamos aqui pra te ajudar.</p></div>
+    <div class="g2 stagger">${['menos','mais'].map(k=>`<button class="choice col ${S.ent===k?'selc':''}" data-ent="${k}" aria-pressed="${S.ent===k}"><span class="cicon">${k==='menos'?'💵':'💰'}</span>${k==='menos'?'Menos de R$ 5 mil':'Mais de R$ 5 mil'}</button>`).join('')}</div>
+    ${S.ent?`<div class="list slide stagger">${(S.ent==='menos'?FAIXAS_MENOS:FAIXAS_MAIS).map(([k,t])=>`<button class="choice mid between" data-faixa="${k}"><span class="num fx">${t}</span><span class="p">→</span></button>`).join('')}</div>`:''}`;
+  }
+  if(S.d===4){
+    h=`<h1>Como está seu <span class="p">nome hoje?</span></h1><div class="list stagger">
+    <button class="choice mid" data-situ="limpo"><span class="cicon good">✅</span><span>Nome limpo<span class="sm">Sem restrições no CPF</span></span></button>
+    <button class="choice mid ${S.situ==='negativado'?'selc':''}" data-situ="negativado" aria-pressed="${S.situ==='negativado'}"><span class="cicon warn">⚠️</span><span>Negativado<span class="sm">A gente te ajuda mesmo assim</span></span></button></div>
+    ${S.situ==='negativado'?`<div class="slide" style="display:grid;gap:20px"><p class="mut" style="margin:0;font-size:14px">Marque o que se aplica:</p><div class="chips">${[['negativado','Negativado'],['score_baixo','Score baixo'],['restricao','Restrição']].map(([k,t])=>`<button class="pill" data-det2="${k}" aria-pressed="${S.det.includes(k)}">${S.det.includes(k)?I.check:''}${t}</button>`).join('')}</div>
+    <button class="cta" id="go" ${S.det.length?'':'disabled'}>Continuar →</button></div>`:''}`;
+  }
+  if(S.d===5){
+    h=`<div style="display:grid;gap:28px;padding:16px 0;text-align:center"><div class="gauge" id="gauge"></div><ul class="chk" id="chk"></ul><div id="frase"></div></div>`;
+  }
+  if(S.d===6){
+    h=`<h1>🎉 Proposta <span class="p">aprovada!</span></h1><div class="stagger" style="display:grid;gap:24px">`+S.sel.map(id=>{const c=CARROS[id], ec=economia(c);return `<article class="card prop">${media(c,`<div class="tl">${tagLoja(c.l)}</div>`)}
+      <div class="body"><span class="disp star">★ Proposta especial</span>
+      <div class="ebox"><small>Entrada</small>${c.e!==c.ep?`<span class="strike">${R$(c.e)}</span>`:''}<strong class="num">${R$(c.ep)}</strong></div>
+      ${ec>0?`<p class="save good">Você economiza ${R$(ec)} na entrada</p>`:''}
+      <div class="apr"><span class="ok good">✅ APROVADO</span><p>Você pode pagar em:</p><div class="prz">${PRAZOS.map(m=>`<span class="num">${m}x</span>`).join('')}</div></div></div></article>`;}).join('')+`</div>`;
+    foot=`<div class="foot two"><button class="cta" id="agendar">📅 Agendar minha visita</button><a class="cta whats" target="_blank" rel="noopener" href="${wa(msgWhats())}">💬 Falar no WhatsApp</a></div>`;
+  }
+  if(S.d===7) h=agenda();
+  if(S.d===8) h=feito();
+  const mainCls = S.d===1?'':'pad'; const glow = S.d===3||S.d===4?' topglow':'';
+  app.innerHTML=`<main class="enter ${mainCls}${glow}">${h}</main>${foot}`;
+  if(S.d===1) startHero();
+  if(S.d===2 && !S.tutVisto) tutorial();
+  if(S.d===5) calcular();
+}
+const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim());
+const ok1 = () => S.nome.trim().length>=2 && emailOk() && S.tel.replace(/\D/g,'').length>=10;
+
+function agenda(){
+  const a=S.ag, sec=(t,n)=>`<h2 class="disp sh"><span class="n num">${n}</span>${t}</h2>`;
+  let h=`<div style="display:grid;gap:28px;padding-bottom:16px"><h1>Agende sua <span class="p">visita</span></h1>
+  <section>${sec('Escolha a loja',1)}<div class="stagger" style="display:grid;gap:12px">${LOJAS.map(l=>{const on=a.l&&a.l.loja===l.loja;return `<button class="card loja ${on?'selc':''}" data-aloja="${l.loja}" aria-pressed="${on}">
+    ${l.loja==='bh'?`<div class="ph"><img src="fachada.jpg" alt="Fachada da loja AcerteCar em Belo Horizonte"><div class="scrim"></div></div>`:`<div class="gl topglow">${I.map}</div>`}
+    <div class="tx ${l.loja==='bh'?'abs':''}"><span class="disp nm">${l.loja==='bh'?'Belo Horizonte':'Carapicuíba'}</span><span class="ad">${I.pin}${esc(l.endereco)}</span></div>
+    ${on?`<span class="lbadge pop">${I.check}</span>`:''}</button>`;}).join('')}</div></section>`;
+  if(a.l){
+    const m=a.mes, first=new Date(m.getFullYear(),m.getMonth(),1), dias=new Date(m.getFullYear(),m.getMonth()+1,0).getDate();
+    const prevOff=m.getFullYear()<hoje.getFullYear()||(m.getFullYear()===hoje.getFullYear()&&m.getMonth()<=hoje.getMonth());
+    const nextOff=m.getFullYear()>maxD.getFullYear()||(m.getFullYear()===maxD.getFullYear()&&m.getMonth()>=maxD.getMonth());
+    const wd=Array.from({length:7},(_,i)=>new Date(2024,0,7+i).toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','').slice(0,3));
+    let cells=wd.map(w=>`<span class="wd">${w}</span>`).join('')+'<span></span>'.repeat(first.getDay());
+    for(let d=1;d<=dias;d++){const dt=new Date(m.getFullYear(),m.getMonth(),d),k=ymd(dt);cells+=`<button class="day ${k===ymd(hoje)?'today':''} ${a.data&&k===ymd(a.data)?'on':''}" data-day="${k}" ${diaOk(dt,a.l)?'':'disabled'}>${d}</button>`;}
+    h+=`<section class="slide">${sec('Escolha o dia',2)}<div class="card cal"><div class="calh"><button class="nav" id="pm" aria-label="Mês anterior" ${prevOff?'disabled':''}>${I.left}</button><b>${m.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</b><button class="nav" id="nm" aria-label="Próximo mês" ${nextOff?'disabled':''}>${I.right}</button></div><div class="g7">${cells}</div></div></section>`;
+  }
+  if(a.data){
+    const all=horarios(a.data,a.l), man=all.filter(s=>+s.slice(0,2)<13), tar=all.filter(s=>+s.slice(0,2)>=13);
+    h+=`<section class="slide">${sec('Escolha o período',3)}<div class="g2">${['manha','tarde'].map(k=>`<button class="choice col ${a.per===k?'selc':''}" data-per="${k}" aria-pressed="${a.per===k}" ${(k==='manha'?man:tar).length?'':'disabled'}><span style="font-size:24px">${k==='manha'?'☀️':'🌤️'}</span><span class="disp" style="font-size:24px">${k==='manha'?'Manhã':'Tarde'}</span></button>`).join('')}</div>${all.length?'':'<p class="mut" style="margin:12px 0 0;font-size:14px">Não há horários disponíveis nesse dia. Escolha outro.</p>'}</section>`;
+    if(a.per) h+=`<section class="slide">${sec('Escolha o horário',4)}<div class="g3">${(a.per==='manha'?man:tar).map(s=>`<button class="pill num" data-hora="${s}" aria-pressed="${a.hora===s}">${s}</button>`).join('')}</div></section>`;
+  }
+  h+= a.hora ? `<a class="cta" id="confirmar" target="_blank" rel="noopener" href="${wa(msgAgenda())}">Confirmar visita →</a>` : `<button class="cta" disabled>Confirmar visita →</button>`;
+  return h+'</div>';
+}
+function feito(){
+  const a=S.ag, bh=a.l.loja==='bh', link=wa(msgAgenda());
+  const g=new URLSearchParams({action:'TEMPLATE',text:'Visita AcerteCar',dates:(()=>{const[hh,mm]=a.hora.split(':').map(Number),s=ymd(a.data).replace(/-/g,''),p=x=>String(x).padStart(2,'0');return `${s}T${p(hh)}${p(mm)}00/${s}T${p(Math.min(hh+1,23))}${p(mm)}00`;})(),ctz:'America/Sao_Paulo',details:`Visita em ${a.l.nome}. Atendimento: ${DONO}.`,location:a.l.endereco});
+  const conf=Array.from({length:36},(_,t)=>`<i style="left:${t*37%100}%;animation-delay:${t*13%10/20}s;animation-duration:${1.6+t*7%8/10}s;background:${t%3?'var(--primary)':'var(--foreground)'}"></i>`).join('');
+  return `<div class="done"><div class="step1"><p>Falta só 1 passo: confirme pelo WhatsApp pra receber os detalhes da sua visita 👇</p><a class="cta whats" target="_blank" rel="noopener" href="${link}">💬 Confirmar no WhatsApp</a></div>
+  <div class="confetti" aria-hidden="true">${conf}</div>
+  <div class="big pop">${I.check}</div><h1>Visita <span class="p">confirmada!</span></h1>
+  <div class="slide"><p class="dt">${a.data.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p><p class="num hr">${a.hora}</p></div>
+  <div class="card">${bh?'<div class="ph"><img src="fachada.jpg" alt="Fachada da loja AcerteCar em Belo Horizonte"><div class="scrim"></div></div>':''}
+  <div class="in"><p class="disp">${esc(a.l.nome)}</p><p class="ad">${I.pin}${esc(a.l.endereco)}</p>
+  <a class="cta" href="${a.l.maps}" target="_blank" rel="noopener">📍 Abrir no Maps</a>
+  <a class="cta outline" href="https://calendar.google.com/calendar/render?${g}" target="_blank" rel="noopener">${I.calp} Adicionar à agenda</a>
+  <a class="cta whats" href="${wa(msgWhats())}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a></div></div>
+  <p class="last">Seu atendimento será feito por ${DONO} pelo WhatsApp ${WHATS_TXT}.</p></div>`;
+}
+
+/* ================= ETAPAS ANIMADAS ================= */
+function startHero(){
+  if(!S.heroPlay) return;
+  heroTimer=setInterval(()=>{ S.heroIdx=(S.heroIdx+1)%3; document.querySelectorAll('.hero .ph').forEach((im,i)=>{im.classList.toggle('on',i===S.heroIdx); im.alt=i===S.heroIdx?'Cliente AcerteCar recebendo o carro':'';}); },3000);
+}
+function gauge(v){
+  const l=Math.max(0,Math.min(100,v)), t=Math.PI*80;
+  const ticks=Array.from({length:11},(_,n)=>{const c=Math.PI*(1-n/10);return `<line x1="${100+Math.cos(c)*62}" y1="${100-Math.sin(c)*62}" x2="${100+Math.cos(c)*68}" y2="${100-Math.sin(c)*68}" stroke="var(--muted-foreground)" stroke-width="2"/>`;}).join('');
+  return `<svg viewBox="0 0 200 120" role="progressbar" aria-valuenow="${Math.round(l)}" aria-valuemin="0" aria-valuemax="100" aria-label="Calculando sua proposta"><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--card-2)" stroke-width="14" stroke-linecap="round"/><path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--primary)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${t}" stroke-dashoffset="${t*(1-l/100)}" style="filter:drop-shadow(0 0 6px var(--primary-glow))"/>${ticks}<g class="needle" style="transform:rotate(${-90+l*1.8}deg)"><line x1="100" y1="100" x2="100" y2="38" stroke="var(--primary)" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="8" fill="var(--primary)"/></svg><p class="num pc">${Math.round(l)}<span>%</span></p><p class="disp lb">Calculando sua proposta</p>`;
+}
+function calcular(){
+  const t0=Date.now(), passos=['Modelos analisados','Entrada calculada','Condições simuladas','Melhor condição encontrada'];
+  let lastF=-1;
+  const tick=()=>{
+    const v=Math.min(100,(Date.now()-t0)/100);
+    const g=document.getElementById('gauge'); if(!g) return;
+    g.innerHTML=gauge(v);
+    document.getElementById('chk').innerHTML=passos.map((s,i)=>{const ok=v>=(i+1)*24;return `<li class="${ok?'ok':''}"><span class="dot ${ok?'pop':''}">${ok?I.check:I.load}</span>${s}</li>`;}).join('');
+    const fi=Math.floor(v/20);
+    if(fi!==lastF){ lastF=fi; document.getElementById('frase').innerHTML=`<div class="card frase slide"><img src="c${fi%3+1}.jpg" alt="Cliente AcerteCar recebendo o carro"><p>${esc(FRASES[fi%FRASES.length])}</p></div>`; }
+    if(v>=100){ clearInterval(progTimer); setTimeout(()=>{ if(S.d===5){ S.d=6; render(); scrollTo(0,0);} },150); }
+  };
+  tick(); progTimer=setInterval(tick,100);
+}
+
+/* ================= MODAIS ================= */
+function abrir(html,cls=''){ fechar(); overlay=document.createElement('div'); overlay.className='ov'; overlay.innerHTML=`<div class="dlg ${cls}" role="dialog" aria-modal="true">${html}<button class="cl" data-close aria-label="Fechar">${I.x}</button></div>`; layer.appendChild(overlay); overlay.addEventListener('click',e=>{ if(e.target===overlay||e.target.closest('[data-close]')) fechar(); }); }
+function fechar(){ if(overlay){ overlay.remove(); overlay=null; if(S.d===2&&!S.tutVisto){S.tutVisto=true;} } }
+function tutorial(){
+  abrir(`<h3>Escolha até 3 carros 🚗</h3><ol><li><span aria-hidden="true">👆</span><span>1. Toque nos carros que você gostou (até 3)</span></li><li><span aria-hidden="true">🚗</span><span>2. Pode escolher qualquer modelo, mesmo negativado</span></li><li><span aria-hidden="true">➡️</span><span>3. Toque em CONTINUAR e veja sua simulação</span></li></ol><button class="cta" data-close>Entendi, vamos lá</button>`,'tut');
+}
+function fotos(c){
+  const fs=Array.from({length:c.f},(_,j)=>foto(c,j));
+  abrir(`<div><h3>${esc(title(c.n))}</h3><p class="ds">Fotos do veículo</p></div><div class="gal" id="gal">${fs.map((s,j)=>`<img src="${s}" alt="${esc(title(c.n))} — foto ${j+1}">`).join('')}</div>
+  <div class="gnav"><button id="gp" aria-label="Foto anterior" disabled>${I.left}</button><span id="gc">1/${fs.length}</span><button id="gn" aria-label="Próxima foto" ${fs.length>1?'':'disabled'}>${I.right}</button></div>`);
+  const g=document.getElementById('gal'), upd=()=>{const i=Math.round(g.scrollLeft/g.clientWidth); document.getElementById('gc').textContent=`${i+1}/${fs.length}`; document.getElementById('gp').disabled=i===0; document.getElementById('gn').disabled=i>=fs.length-1;};
+  g.addEventListener('scroll',upd);
+  document.getElementById('gp').onclick=()=>g.scrollBy({left:-g.clientWidth,behavior:'smooth'});
+  document.getElementById('gn').onclick=()=>g.scrollBy({left:g.clientWidth,behavior:'smooth'});
+}
+function detalhes(c){
+  abrir(`<div><h3>${esc(title(c.n))}</h3><p class="ds">Detalhes do veículo</p></div><div class="det" style="display:grid;gap:16px"><p style="font-weight:600">${esc(c.dc)}</p><p class="d">${esc(c.d)}</p>
+  <dl>${[['Câmbio',c.cb],['Combustível',null],['Cor',c.cor],['Portas',c.pt],['Quilometragem',`${Number(c.km||0).toLocaleString('pt-BR')} km`],['Ano',c.a]].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v||'—')}</dd></div>`).join('')}</dl></div>`);
+}
+
+/* ================= EVENTOS ================= */
+function selecionar(id){
+  if(S.sel.includes(id)) S.sel=S.sel.filter(x=>x!==id);
+  else if(S.sel.length>=3){ toast('Você já escolheu 3. Remova um para trocar.',true); return; }
+  else { S.sel=[...S.sel,id]; if(S.sel.length===1) toast('Boa! Pode escolher mais 2 ou toque em CONTINUAR 👇'); }
+  const y=scrollY; render(); scrollTo(0,y);
+}
+document.addEventListener('input',e=>{
+  if(e.target.id==='nome') S.nome=e.target.value;
+  if(e.target.id==='email') S.email=e.target.value;
+  if(e.target.id==='tel'){ const v=mask(e.target.value); e.target.value=v; S.tel=v; }
+  const g=document.getElementById('go'); if(g&&S.d===1) g.disabled=!ok1();
+});
+document.addEventListener('change',e=>{ if(e.target.id==='ordem'){ S.ordem=e.target.value; render(); } });
+document.addEventListener('submit',e=>{ if(e.target.id==='f1'){ e.preventDefault(); if(ok1()){ S.d=2; render(); scrollTo(0,0);} } });
+document.getElementById('back').addEventListener('click',()=>{ S.d = S.d===7?(S.direto?1:6):S.d===6?4:Math.max(1,S.d-1); render(); scrollTo(0,0); });
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a'); if(!b||b.closest('.ov')&&!b.dataset.close) return;
+  const ds=b.dataset;
+  if(b.id==='heroPP'){ S.heroPlay=!S.heroPlay; render(); return; }
+  if(ds.fotos){ e.stopPropagation(); fotos(CARROS[+ds.fotos]); return; }
+  if(ds.det){ e.stopPropagation(); detalhes(CARROS[+ds.det]); return; }
+  if(ds.car!==undefined){ selecionar(+ds.car); return; }
+  if(ds.loja){ S.loja=ds.loja; render(); return; }
+  if(b.id==='go'&&S.d===2){ S.d=3; render(); scrollTo(0,0); return; }
+  if(ds.ent){ S.ent=ds.ent; render(); return; }
+  if(ds.faixa){ S.faixa=ds.faixa; S.d=4; render(); scrollTo(0,0); return; }
+  if(ds.situ==='limpo'){ S.situ='limpo'; S.d=5; render(); scrollTo(0,0); return; }
+  if(ds.situ==='negativado'){ S.situ='negativado'; render(); return; }
+  if(ds.det2){ S.det=S.det.includes(ds.det2)?S.det.filter(x=>x!==ds.det2):[...S.det,ds.det2]; render(); return; }
+  if(b.id==='go'&&S.d===4){ S.d=5; render(); scrollTo(0,0); return; }
+  if(b.id==='agendar'){ S.direto=false; S.d=7; render(); scrollTo(0,0); return; }
+  if(b.id==='soAgendar'){ if(!ok1()){ toast('Preencha seu nome, e-mail e WhatsApp para agendar.',true); document.getElementById(S.nome.trim().length<2?'nome':!emailOk()?'email':'tel').focus(); return; } S.direto=true; S.sel=[]; S.d=7; render(); scrollTo(0,0); return; }
+  const a=S.ag;
+  if(ds.aloja){ a.l=LOJAS.find(l=>l.loja===ds.aloja); a.mes=new Date(hoje.getFullYear(),hoje.getMonth(),1); a.data=diaOk(hoje,a.l)&&horarios(hoje,a.l).length?new Date(hoje):null; a.per=null; a.hora=null; const y=scrollY; render(); scrollTo(0,y); return; }
+  if(ds.day){ const[y,m,d]=ds.day.split('-').map(Number); a.data=new Date(y,m-1,d); a.per=null; a.hora=null; const sy=scrollY; render(); scrollTo(0,sy); return; }
+  if(b.id==='pm'||b.id==='nm'){ a.mes=new Date(a.mes.getFullYear(),a.mes.getMonth()+(b.id==='pm'?-1:1),1); const sy=scrollY; render(); scrollTo(0,sy); return; }
+  if(ds.per){ a.per=ds.per; a.hora=null; const sy=scrollY; render(); scrollTo(0,sy); return; }
+  if(ds.hora){ a.hora=ds.hora; const sy=scrollY; render(); scrollTo(0,sy); return; }
+  if(b.id==='confirmar'){ setTimeout(()=>{ S.d=8; render(); scrollTo(0,0); },300); return; }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
+
+render();
+}
+</script>
+</body>
+</html>
