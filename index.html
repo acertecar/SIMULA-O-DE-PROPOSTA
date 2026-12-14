@@ -238,8 +238,12 @@ main{display:grid;gap:24px}main.pad{padding:20px 16px 0}
 /* ================= CONFIGURAÇÃO ================= */
 /* COLABORADORES (links de afiliado): cada um usa o link do simulador + #codigo, ex.: .../NbWofs3VUUvFvHE1eYbwud#joao
    codigo: só letras minúsculas, números e hífen. whats: 55 + DDD + número. Sem # (ou código desconhecido) = Gabriel. */
+/* ENVIO AUTOMÁTICO: endereço do servidor (Cloudflare Worker) que manda a confirmação do número do consultor
+   para o WhatsApp do cliente. Vazio = desligado (o cliente confirma mandando a mensagem, como antes).
+   Só vale para colaboradores com auto:true (precisam ter o próprio número ligado no servidor). */
+const AUTO_ENVIO_URL = '';
 const COLABS = {
-  gabriel: {nome:'Gabriel', whats:'5511966445847'},
+  gabriel: {nome:'Gabriel', whats:'5511966445847', auto:true},
   anik: {nome:'Anik', whats:'5511920610125'}
 };
 const COLAB_CODIGO = (()=>{ const h=decodeURIComponent((location.hash||'').slice(1)).trim().toLowerCase(); return COLABS[h]?h:'gabriel'; })();
@@ -430,14 +434,19 @@ function agenda(){
     h+=`<section class="slide">${sec('Escolha o período',3)}<div class="g2">${['manha','tarde'].map(k=>`<button class="choice col ${a.per===k?'selc':''}" data-per="${k}" aria-pressed="${a.per===k}" ${(k==='manha'?man:tar).length?'':'disabled'}><span style="font-size:24px">${k==='manha'?'☀️':'🌤️'}</span><span class="disp" style="font-size:24px">${k==='manha'?'Manhã':'Tarde'}</span></button>`).join('')}</div>${all.length?'':'<p class="mut" style="margin:12px 0 0;font-size:14px">Não há horários disponíveis nesse dia. Escolha outro.</p>'}</section>`;
     if(a.per) h+=`<section class="slide">${sec('Escolha o horário',4)}<div class="g3">${(a.per==='manha'?man:tar).map(s=>`<button class="pill num" data-hora="${s}" aria-pressed="${a.hora===s}">${s}</button>`).join('')}</div></section>`;
   }
-  h+= a.hora ? `<a class="cta" id="confirmar" target="_blank" rel="noopener" href="${wa(msgAgenda())}">Confirmar visita →</a>` : `<button class="cta" disabled>Confirmar visita →</button>`;
+  h+= !a.hora ? `<button class="cta" disabled>Confirmar visita →</button>`
+     : autoOn() ? `<button class="cta" id="confirmarAuto" ${S.enviando?'disabled':''}>${S.enviando?I.load:''}Confirmar visita →</button>`
+     : `<a class="cta" id="confirmar" target="_blank" rel="noopener" href="${wa(msgAgenda())}">Confirmar visita →</a>`;
   return h+'</div>';
 }
 function feito(){
   const a=S.ag, bh=a.l.loja==='bh', link=wa(msgAgenda());
   const g=new URLSearchParams({action:'TEMPLATE',text:'Visita AcerteCar',dates:(()=>{const[hh,mm]=a.hora.split(':').map(Number),s=ymd(a.data).replace(/-/g,''),p=x=>String(x).padStart(2,'0');return `${s}T${p(hh)}${p(mm)}00/${s}T${p(Math.min(hh+1,23))}${p(mm)}00`;})(),ctz:'America/Sao_Paulo',details:`Visita em ${a.l.nome}. Atendimento: ${DONO}.`,location:a.l.endereco});
   const conf=Array.from({length:36},(_,t)=>`<i style="left:${t*37%100}%;animation-delay:${t*13%10/20}s;animation-duration:${1.6+t*7%8/10}s;background:${t%3?'var(--primary)':'var(--foreground)'}"></i>`).join('');
-  return `<div class="done"><div class="step1"><p>Falta só 1 passo: confirme pelo WhatsApp pra receber os detalhes da sua visita 👇</p><a class="cta whats" target="_blank" rel="noopener" href="${link}">💬 Confirmar no WhatsApp</a></div>
+  const topo = S.enviado
+    ? `<div class="step1"><p>📲 Enviamos a confirmação da sua visita para o seu WhatsApp ${esc(S.tel)}.</p></div>`
+    : `<div class="step1"><p>Falta só 1 passo: confirme pelo WhatsApp pra receber os detalhes da sua visita 👇</p><a class="cta whats" target="_blank" rel="noopener" href="${link}">💬 Confirmar no WhatsApp</a></div>`;
+  return `<div class="done">${topo}
   <div class="confetti" aria-hidden="true">${conf}</div>
   <div class="big pop">${I.check}</div><h1>Visita <span class="p">confirmada!</span></h1>
   <div class="slide"><p class="dt">${a.data.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p><p class="num hr">${a.hora}</p></div>
@@ -447,6 +456,22 @@ function feito(){
   <a class="cta outline" href="https://calendar.google.com/calendar/render?${g}" target="_blank" rel="noopener">${I.calp} Adicionar à agenda</a>
   <a class="cta whats" href="${wa(msgWhats())}" target="_blank" rel="noopener">💬 Falar no WhatsApp</a></div></div>
   <p class="last">Seu atendimento será feito por ${DONO} pelo WhatsApp ${WHATS_TXT}.</p></div>`;
+}
+
+/* ================= ENVIO AUTOMÁTICO ================= */
+function autoOn(){ return !!AUTO_ENVIO_URL && !!COLAB.auto; }
+async function enviarAuto(){
+  if(S.enviando) return; const a=S.ag; S.enviando=true; render();
+  const corpo={colab:COLAB_CODIGO,nome:S.nome.trim(),telefone:S.tel,email:S.email.trim(),unidade:a.l.loja,data:ymd(a.data),hora:a.hora,
+    faixa:([...FAIXAS_MENOS,...FAIXAS_MAIS].find(f=>f[0]===S.faixa)||[])[1]||'',situacao:S.situ||'',detalhes:S.situ==='negativado'?S.det:[],
+    carros:S.sel.map(id=>{const c=CARROS[id];return {nome:`${c.n} ${c.v} ${c.a}`,loja:c.l,entrada:c.ep};})};
+  let ok=false;
+  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
+    const r=await fetch(AUTO_ENVIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal});
+    clearTimeout(t); const j=await r.json().catch(()=>({})); ok=r.ok&&j.ok===true; }catch(e){ ok=false; }
+  S.enviando=false;
+  if(ok){ S.enviado=true; S.d=8; render(); scrollTo(0,0); }
+  else { S.enviado=false; toast('Não conseguimos enviar agora. Confirme pelo WhatsApp 👇',true); S.d=8; render(); scrollTo(0,0); }
 }
 
 /* ================= ETAPAS ANIMADAS ================= */
@@ -533,7 +558,8 @@ document.addEventListener('click',e=>{
   if(b.id==='pm'||b.id==='nm'){ a.mes=new Date(a.mes.getFullYear(),a.mes.getMonth()+(b.id==='pm'?-1:1),1); const sy=scrollY; render(); scrollTo(0,sy); return; }
   if(ds.per){ a.per=ds.per; a.hora=null; const sy=scrollY; render(); scrollTo(0,sy); return; }
   if(ds.hora){ a.hora=ds.hora; const sy=scrollY; render(); scrollTo(0,sy); return; }
-  if(b.id==='confirmar'){ setTimeout(()=>{ S.d=8; render(); scrollTo(0,0); },300); return; }
+  if(b.id==='confirmar'){ S.enviado=false; setTimeout(()=>{ S.d=8; render(); scrollTo(0,0); },300); return; }
+  if(b.id==='confirmarAuto'){ enviarAuto(); return; }
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') fechar(); });
 
