@@ -238,13 +238,13 @@ main{display:grid;gap:24px}main.pad{padding:20px 16px 0}
 /* ================= CONFIGURAÇÃO ================= */
 /* COLABORADORES (links de afiliado): cada um usa o link do simulador + #codigo, ex.: .../NbWofs3VUUvFvHE1eYbwud#joao
    codigo: só letras minúsculas, números e hífen. whats: 55 + DDD + número. Sem # (ou código desconhecido) = Gabriel. */
-/* ENVIO AUTOMÁTICO: endereço do servidor (Cloudflare Worker) que manda a confirmação do número do consultor
+/* ENVIO AUTOMÁTICO: função do CRM (simulador-confirmacao) que manda a confirmação da linha oficial do consultor
    para o WhatsApp do cliente. Vazio = desligado (o cliente confirma mandando a mensagem, como antes).
    Só vale para colaboradores com auto:true (precisam ter o próprio número ligado no servidor). */
-const AUTO_ENVIO_URL = '';
+const AUTO_ENVIO_URL = 'https://epodialteceqfnftxgui.supabase.co/functions/v1/simulador-confirmacao';
 const COLABS = {
   gabriel: {nome:'Gabriel', whats:'5511966445847', auto:true},
-  anik: {nome:'Anik', whats:'5511920610125'}
+  anik: {nome:'Anik', whats:'5511920610125', auto:true}
 };
 const COLAB_CODIGO = (()=>{ const h=decodeURIComponent((location.hash||'').slice(1)).trim().toLowerCase(); return COLABS[h]?h:'gabriel'; })();
 const COLAB = COLABS[COLAB_CODIGO];

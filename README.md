@@ -53,21 +53,18 @@ Funções `resumo()`, `msgWhats()` (botão "Falar no WhatsApp") e `msgAgenda()` 
 ## Publicar
 Commit e push na `main`. O GitHub Pages atualiza sozinho em 1–2 minutos.
 
-## Envio automático da confirmação (uazapi + Cloudflare Worker)
+## Envio automático da confirmação (CRM + uazapi)
 
-Quando ligado, o botão "Confirmar visita" manda os dados para o servidor `servidor/worker.js`.
-O servidor envia a confirmação, **do número do consultor para o WhatsApp do cliente**, pela uazapi.
-Se o envio falhar, a página volta ao jeito antigo (o cliente confirma mandando a mensagem).
+Ligado. O botão "Confirmar visita" manda os dados para a função `simulador-confirmacao` do CRM
+(repositório `acertecar/customer-cycle`, pasta `supabase/functions/simulador-confirmacao`).
+Ela usa a **linha oficial conectada no CRM** do colaborador do link e envia a confirmação, com a simulação,
+**do número do colaborador para o WhatsApp do cliente**. Se o envio falhar, a página volta ao jeito antigo
+(o cliente confirma mandando a mensagem).
 
-Para ligar:
-1. **uazapi:** crie a instância e conecte o WhatsApp Business do Gabriel pelo QR code. Anote o endereço do servidor (ex.: `https://xxxx.uazapi.com`) e o token da instância.
-2. **Cloudflare (grátis):** Workers & Pages → Create → Worker → nome `acertecar-envio` → Edit code → cole `servidor/worker.js` → Deploy.
-3. No Worker → Settings → Variables and Secrets:
-   - `UAZAPI_URL` (Text) = endereço do servidor uazapi
-   - `UAZAPI_TOKEN` (Secret) = token da instância do Gabriel
-4. Copie o endereço do Worker (ex.: `https://acertecar-envio.xxxx.workers.dev`) e coloque em `AUTO_ENVIO_URL` no `index.html`.
-
-O envio só vale para colaboradores com `auto:true` no `COLABS` (hoje só o Gabriel). Para outro colaborador mandar do número dele:
-crie a instância dele na uazapi, o segredo `UAZAPI_TOKEN_<CODIGO>` no Worker (ex.: `UAZAPI_TOKEN_ANIK`) e marque `auto:true` nele.
-O texto da mensagem enviada ao cliente fica em `montarMensagem()` no `servidor/worker.js`.
-Nunca coloque o token da uazapi no `index.html`: ele fica público.
+- Endereço: `AUTO_ENVIO_URL` no `index.html`. Vazio = desligado.
+- Só vale para colaboradores com `auto:true` no `COLABS` (hoje Gabriel e Anik).
+- Novo colaborador com envio automático: ele precisa ter a linha **oficial** conectada no CRM, e o código + telefone
+  dele também entram em `COLABS` no arquivo `mensagem.ts` da função (depois, publicar a função).
+- O texto da mensagem fica em `montarMensagem()` no `mensagem.ts` da função.
+- Os envios ficam registrados em `envios_automaticos_log` (tipo `simulador_confirmacao`). Limite: 2 por cliente a cada 30 min e 40 por linha por hora.
+- A pasta `servidor/` (Cloudflare Worker) é a alternativa antiga e não está em uso.
