@@ -97,6 +97,7 @@ main{display:grid;gap:24px}main.pad{padding:20px 16px 0}
 .form{padding:20px;display:grid;gap:16px}
 .form label{display:grid;gap:8px;font-size:14px;font-weight:600}
 .inp{height:56px;border-radius:12px;border:1px solid var(--input);background:var(--muted);padding:0 16px;font-size:16px;width:100%;outline:none;transition:border-color .2s,box-shadow .2s}
+.inp.bad{border-color:#ef4444}.cpfmsg{font-size:12px;font-weight:500;color:#f87171}
 .inp::placeholder{color:var(--muted-foreground)}.inp:focus-visible{border-color:var(--primary);box-shadow:0 0 0 2px var(--primary-glow)}
 .lock{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--muted-foreground);margin:0}.lock svg{width:14px;height:14px}
 .cta{display:flex;align-items:center;justify-content:center;gap:8px;text-transform:uppercase;letter-spacing:.02em;white-space:normal;background:var(--primary);width:100%;min-height:56px;padding:0 12px;color:var(--primary-foreground);box-shadow:0 10px 28px -10px var(--primary-glow);border-radius:16px;font-family:"Barlow Condensed",Inter,sans-serif;font-size:20px;font-style:italic;font-weight:800;text-align:center;transition:transform .15s,background .2s,box-shadow .2s}
@@ -315,7 +316,7 @@ const diaOk = (d,l) => d>=hoje && d<=maxD && !l.bloq.includes(ymd(d)) && !!faixa
 function horarios(d,l){ const f=faixaH(d,l.hours); if(!f) return []; const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b;}; const n=new Date(); const min=ymd(d)===ymd(n)?n.getHours()*60+n.getMinutes()+60:0; const o=[]; for(let x=m(f[0]);x<m(f[1]);x+=30) if(x>=min) o.push(`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`); return o; }
 
 /* ================= ESTADO ================= */
-const S = {d:1,nome:'',tel:'',email:'',sel:[],loja:'todas',ordem:'menor',ent:null,faixa:null,situ:null,det:['negativado'],prog:0,ag:{l:null,data:null,per:null,hora:null,mes:null},done:null,tutVisto:false,heroIdx:0,heroPlay:!matchMedia('(prefers-reduced-motion: reduce)').matches};
+const S = {d:1,nome:'',cpf:'',tel:'',email:'',sel:[],loja:'todas',ordem:'menor',ent:null,faixa:null,situ:null,det:['negativado'],prog:0,ag:{l:null,data:null,per:null,hora:null,mes:null},done:null,tutVisto:false,heroIdx:0,heroPlay:!matchMedia('(prefers-reduced-motion: reduce)').matches};
 const app=document.getElementById('app'), layer=document.getElementById('layer'), carHead=document.getElementById('carHead');
 let heroTimer=null, progTimer=null, overlay=null;
 
@@ -327,7 +328,7 @@ function resumo(){
   const nomesDet={negativado:'Negativado',score_baixo:'Score baixo',restricao:'Restrição'};
   const extras=S.det.filter(x=>x!=='negativado').map(x=>nomesDet[x]);
   const sit = S.situ==='limpo'?'✅ Nome limpo':S.situ==='negativado'?`⚠️ Negativado${extras.length?' · '+extras.join(', '):''}`:'';
-  return `👤 *Nome:* ${S.nome.trim()}\n📱 *WhatsApp:* ${S.tel}\n📧 *E-mail:* ${S.email.trim()}`+(fx?`\n💰 *Entrada disponível:* ${fx[1]}`:'')+(sit?`\n📋 *Situação:* ${sit}`:'')+(carros?`\n\n🚗 *Carros escolhidos:*\n${carros}`:'');
+  return `👤 *Nome:* ${S.nome.trim()}\n🪪 *CPF:* ${S.cpf}\n📱 *WhatsApp:* ${S.tel}\n📧 *E-mail:* ${S.email.trim()}`+(fx?`\n💰 *Entrada disponível:* ${fx[1]}`:'')+(sit?`\n📋 *Situação:* ${sit}`:'')+(carros?`\n\n🚗 *Carros escolhidos:*\n${carros}`:'');
 }
 const msgWhats = () => `Olá, ${DONO}! 👋\nFiz a simulação na *AcerteCar* e quero falar sobre a minha proposta. 🚘✨\n\n${resumo()}\n\nAguardo seu contato! 🙏`;
 const msgAgenda = () => { const a=S.ag; return `Olá, ${DONO}! 👋\nQuero confirmar minha visita na *AcerteCar*. ✅\n\n🏢 *Unidade:* ${a.l.nome}\n📌 *Endereço:* ${a.l.endereco}\n📅 *Data:* ${a.data.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}\n⏰ *Horário:* ${a.hora}\n\n${resumo()}\n\nAté breve! 🤝`; };
@@ -361,6 +362,7 @@ function render(){
       <div class="tx"><img src="logo.jpg" alt="AcerteCar"><h1><span class="p">Negativado?</span> Simule seu carro em 1 minuto</h1><p>Escolha os carros e veja sua entrada na hora.</p></div></section>
       <div class="below"><div class="stats stagger">${[['+3.500','clientes realizados'],['12 anos','de mercado'],['BH e SP','lojas físicas']].map(([a,b])=>`<div class="card"><strong class="num">${a}</strong><span>${b}</span></div>`).join('')}</div>
       <form class="card form" id="f1"><label><span>Nome</span><input class="inp" id="nome" autocomplete="name" placeholder="Seu nome completo" value="${esc(S.nome)}" required></label>
+      <label><span>CPF</span><input class="inp" id="cpf" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" value="${esc(S.cpf)}" required><small id="cpfMsg" class="cpfmsg" hidden>CPF inválido. Confira os números.</small></label>
       <label><span>E-mail</span><input class="inp" id="email" type="email" inputmode="email" autocomplete="email" placeholder="seuemail@exemplo.com" value="${esc(S.email)}" required></label>
       <label><span>WhatsApp</span><input class="inp" id="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" value="${esc(S.tel)}" required></label>
       <button class="cta" type="submit" id="go" ${ok1()?'':'disabled'}>Começar minha simulação →</button>
@@ -411,7 +413,9 @@ function render(){
   if(S.d===5) calcular();
 }
 const emailOk = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email.trim());
-const ok1 = () => S.nome.trim().length>=2 && emailOk() && S.tel.replace(/\D/g,'').length>=10;
+const cpfOk = () => { const c=S.cpf.replace(/\D/g,''); if(c.length!==11||/^(\d)\1{10}$/.test(c)) return false; const dv=n=>{let s=0;for(let i=0;i<n;i++)s+=+c[i]*(n+1-i);const r=s*10%11;return r===10?0:r;}; return dv(9)===+c[9]&&dv(10)===+c[10]; };
+const maskCpf = v => { const d=v.replace(/\D/g,'').slice(0,11); return d.replace(/^(\d{3})(\d)/,'$1.$2').replace(/^(\d{3})\.(\d{3})(\d)/,'$1.$2.$3').replace(/\.(\d{3})(\d{1,2})$/,'.$1-$2'); };
+const ok1 = () => S.nome.trim().length>=2 && cpfOk() && emailOk() && S.tel.replace(/\D/g,'').length>=10;
 
 function agenda(){
   const a=S.ag, sec=(t,n)=>`<h2 class="disp sh"><span class="n num">${n}</span>${t}</h2>`;
@@ -462,7 +466,7 @@ function feito(){
 function autoOn(){ return !!AUTO_ENVIO_URL && !!COLAB.auto; }
 async function enviarAuto(){
   if(S.enviando) return; const a=S.ag; S.enviando=true; render();
-  const corpo={colab:COLAB_CODIGO,nome:S.nome.trim(),telefone:S.tel,email:S.email.trim(),unidade:a.l.loja,data:ymd(a.data),hora:a.hora,
+  const corpo={colab:COLAB_CODIGO,nome:S.nome.trim(),telefone:S.tel,email:S.email.trim(),cpf:S.cpf,unidade:a.l.loja,data:ymd(a.data),hora:a.hora,
     faixa:([...FAIXAS_MENOS,...FAIXAS_MAIS].find(f=>f[0]===S.faixa)||[])[1]||'',situacao:S.situ||'',detalhes:S.situ==='negativado'?S.det:[],
     carros:S.sel.map(id=>{const c=CARROS[id];return {nome:`${c.n} ${c.v} ${c.a}`,loja:c.l,entrada:c.ep};})};
   let ok=false;
@@ -529,6 +533,7 @@ function selecionar(id){
 document.addEventListener('input',e=>{
   if(e.target.id==='nome') S.nome=e.target.value;
   if(e.target.id==='email') S.email=e.target.value;
+  if(e.target.id==='cpf'){ const v=maskCpf(e.target.value); e.target.value=v; S.cpf=v; const bad=v.replace(/\D/g,'').length===11&&!cpfOk(); e.target.classList.toggle('bad',bad); const h=document.getElementById('cpfMsg'); if(h) h.hidden=!bad; }
   if(e.target.id==='tel'){ const v=mask(e.target.value); e.target.value=v; S.tel=v; }
   const g=document.getElementById('go'); if(g&&S.d===1) g.disabled=!ok1();
 });
@@ -551,7 +556,7 @@ document.addEventListener('click',e=>{
   if(ds.det2){ S.det=S.det.includes(ds.det2)?S.det.filter(x=>x!==ds.det2):[...S.det,ds.det2]; render(); return; }
   if(b.id==='go'&&S.d===4){ S.d=5; render(); scrollTo(0,0); return; }
   if(b.id==='agendar'){ S.direto=false; S.d=7; render(); scrollTo(0,0); return; }
-  if(b.id==='soAgendar'){ if(!ok1()){ toast('Preencha seu nome, e-mail e WhatsApp para agendar.',true); document.getElementById(S.nome.trim().length<2?'nome':!emailOk()?'email':'tel').focus(); return; } S.direto=true; S.sel=[]; S.d=7; render(); scrollTo(0,0); return; }
+  if(b.id==='soAgendar'){ if(!ok1()){ toast(!cpfOk()&&S.cpf.replace(/\D/g,'').length===11?'CPF inválido. Confira os números.':'Preencha nome, CPF, e-mail e WhatsApp para agendar.',true); document.getElementById(S.nome.trim().length<2?'nome':!cpfOk()?'cpf':!emailOk()?'email':'tel').focus(); return; } S.direto=true; S.sel=[]; S.d=7; render(); scrollTo(0,0); return; }
   const a=S.ag;
   if(ds.aloja){ a.l=LOJAS.find(l=>l.loja===ds.aloja); a.mes=new Date(hoje.getFullYear(),hoje.getMonth(),1); a.data=diaOk(hoje,a.l)&&horarios(hoje,a.l).length?new Date(hoje):null; a.per=null; a.hora=null; const y=scrollY; render(); scrollTo(0,y); return; }
   if(ds.day){ const[y,m,d]=ds.day.split('-').map(Number); a.data=new Date(y,m-1,d); a.per=null; a.hora=null; const sy=scrollY; render(); scrollTo(0,sy); return; }
