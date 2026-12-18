@@ -35,6 +35,7 @@ Cadastrados: `gabriel` (Gabriel, (11) 96644-5847), `anik` (Anik, (11) 92061-0125
 Procure `const CARROS`. Campos de cada carro:
 - `n` nome, `v` versão, `a` ano, `km`, `p` preço, `l` loja (`'bh'` ou `'carapicuiba'`), `cor`, `cb` câmbio, `pt` portas
 - `e` = entrada do catálogo (aparece no card e riscada na proposta)
+- `ACRESCIMO_ENTRADA` (logo acima) é somado em `e` e `ep` de todos os carros (hoje R$ 1.300). Os valores da tabela continuam os originais.
 - `ep` = entrada da proposta (valor final, em destaque)
 - `pa` = parcela do catálogo (não aparece na tela)
 - `f` = quantas fotos o carro tem em `f/`
