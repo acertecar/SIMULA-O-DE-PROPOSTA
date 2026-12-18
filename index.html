@@ -470,7 +470,7 @@ async function enviarAuto(){
     faixa:([...FAIXAS_MENOS,...FAIXAS_MAIS].find(f=>f[0]===S.faixa)||[])[1]||'',situacao:S.situ||'',detalhes:S.situ==='negativado'?S.det:[],
     carros:S.sel.map(id=>{const c=CARROS[id];return {nome:`${c.n} ${c.v} ${c.a}`,loja:c.l,entrada:c.ep};})};
   let ok=false;
-  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),15000);
+  try{ const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),30000);
     const r=await fetch(AUTO_ENVIO_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo),signal:ctl.signal});
     clearTimeout(t); const j=await r.json().catch(()=>({})); ok=r.ok&&j.ok===true; }catch(e){ ok=false; }
   S.enviando=false;
