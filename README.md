@@ -29,7 +29,7 @@ anik: {nome:'Anik', whats:'5511920610125'}
 - `whats` = 55 + DDD + número, sem espaços.
 - Link sem `#` ou com código que não existe cai no `gabriel`.
 
-Cadastrados: `gabriel` (Gabriel, (11) 96644-5847), `anik` (Anik, (11) 92061-0125).
+Cadastrados: `gabriel` (Gabriel, (11) 96644-5847), `anik` (Anik, (11) 92061-0125), `fabio` (Fábio, (11) 91501-9172), `dennis` (Dennis, (11) 91338-6208), `rayane` (Rayane, (11) 99434-7826).
 
 ### Estoque de carros
 Procure `const CARROS`. Campos de cada carro:
@@ -62,7 +62,7 @@ Ela usa a **linha oficial conectada no CRM** do colaborador do link e envia a co
 (o cliente confirma mandando a mensagem).
 
 - Endereço: `AUTO_ENVIO_URL` no `index.html`. Vazio = desligado.
-- Só vale para colaboradores com `auto:true` no `COLABS` (hoje Gabriel e Anik).
+- Só vale para colaboradores com `auto:true` no `COLABS` (hoje todos os cadastrados).
 - Novo colaborador com envio automático: ele precisa ter a linha **oficial** conectada no CRM, e o código + telefone
   dele também entram em `COLABS` no arquivo `mensagem.ts` da função (depois, publicar a função).
 - O texto da mensagem fica em `montarMensagem()` no `mensagem.ts` da função.
