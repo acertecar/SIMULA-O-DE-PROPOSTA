@@ -67,5 +67,5 @@ Ela usa a **linha oficial conectada no CRM** do colaborador do link e envia a co
 - Novo colaborador com envio automático: ele precisa ter a linha **oficial** conectada no CRM, e o código + telefone
   dele também entram em `COLABS` no arquivo `mensagem.ts` da função (depois, publicar a função).
 - O texto da mensagem fica em `montarMensagem()` no `mensagem.ts` da função.
-- Os envios ficam registrados em `envios_automaticos_log` (tipo `simulador_confirmacao`). Limite: 2 por cliente a cada 30 min e 40 por linha por hora.
+- Os envios ficam registrados em `envios_automaticos_log` (tipo `simulador_confirmacao`). Limite: 4 por cliente a cada 30 min (números da equipe não entram) e 40 por linha por hora.
 - A pasta `servidor/` (Cloudflare Worker) é a alternativa antiga e não está em uso.
