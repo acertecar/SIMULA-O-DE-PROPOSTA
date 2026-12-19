@@ -46,7 +46,7 @@ O `id` de cada carro é a posição dele na lista (0, 1, 2…) e diz qual foto e
 Regra observada no simulador original (10/12/2026, 8 simulações de teste): a parcela da proposta = parcela do catálogo − R$ 73. A entrada da proposta é própria de cada carro (R$ 796 a R$ 849 abaixo do catálogo) e não depende da faixa de entrada nem da situação do nome. Para carro novo, o valor exato só se descobre simulando no link original.
 
 ### Lojas, horários e feriados
-`const LOJAS` (endereço, link do Maps, horário por dia) e `const FERIADOS` (datas bloqueadas, formato `AAAA-MM-DD`). `JANELA_DIAS = 2`: o cliente só agenda de hoje até daqui 2 dias, igual ao original.
+`const LOJAS` (endereço, link do Maps, horário por dia) e `const FERIADOS` (datas bloqueadas, formato `AAAA-MM-DD`). `JANELA_DIAS = 2`: o cliente só agenda de hoje até daqui 2 dias; dias em `FERIADOS` não contam, então no recesso a agenda pula para os primeiros dias liberados. Sábado em Carapicuíba: último horário 14:00 (`saturday:['09:00','14:30']`, horários de 30 em 30 min).
 
 ### Mensagens do WhatsApp
 Funções `resumo()`, `msgWhats()` (botão "Falar no WhatsApp") e `msgAgenda()` (botão "Confirmar visita").
