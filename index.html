@@ -259,13 +259,15 @@ const PRAZOS = [24,48,60,100];
 /* Valor somado a TODAS as entradas (catálogo e proposta). 0 = valores originais da tabela abaixo. */
 const ACRESCIMO_ENTRADA = 1300;
 const FRASES = ['Mais de 3.500 clientes com o sonho realizado','12 anos de mercado','Ecossistema com mais de 50 profissionais qualificados','Atendemos em todo o Brasil','Entrega grátis'];
-const FERIADOS = ['2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06','2027-01-07']; /* recesso: 20/12 a 07/01 */
+const FERIADOS = ['2026-09-07','2026-10-12','2026-11-02','2026-11-20','2026-12-20','2026-12-21','2026-12-22','2026-12-23','2026-12-24','2026-12-25','2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04','2027-01-05','2027-01-06']; /* recesso: 20/12 a 06/01 */
 const LOJAS = [
  {loja:'bh',nome:'Belo Horizonte',endereco:'Av. João Samaha, 700, São João Batista, Belo Horizonte/MG',maps:'https://www.google.com/maps/search/?api=1&query=Av.%20Jo%C3%A3o%20Samaha%2C%20700%2C%20S%C3%A3o%20Jo%C3%A3o%20Batista%2C%20Belo%20Horizonte%2FMG',hours:{weekday:['09:00','19:00'],saturday:['09:00','13:00'],sunday:null},bloq:[...FERIADOS,'2026-12-08']},
- {loja:'carapicuiba',nome:'Carapicuíba (SP)',endereco:'Av. Gov. Mário Covas, 69, Jardim Pignatary, Carapicuíba/SP',maps:'https://www.google.com/maps/search/?api=1&query=Av.%20Gov.%20M%C3%A1rio%20Covas%2C%2069%2C%20Jardim%20Pignatary%2C%20Carapicu%C3%ADba%2FSP',hours:{weekday:['09:00','18:00'],saturday:['09:00','14:30'],sunday:null},bloq:FERIADOS}
+ {loja:'carapicuiba',nome:'Carapicuíba (SP)',endereco:'Av. Gov. Mário Covas, 69, Jardim Pignatary, Carapicuíba/SP',maps:'https://www.google.com/maps/search/?api=1&query=Av.%20Gov.%20M%C3%A1rio%20Covas%2C%2069%2C%20Jardim%20Pignatary%2C%20Carapicu%C3%ADba%2FSP',hours:{weekday:['09:00','18:00'],saturday:['09:00','14:00'],sunday:null},bloq:FERIADOS}
 ];
 /* Dias com horário especial nas duas lojas (vale mais que o horário normal e o feriado). */
 const DIAS_ESPECIAIS = {};
+/* Agenda aberta até esta data, mesmo além da janela de 2 dias ('' = só a janela). */
+const LIBERADO_ATE = '2027-01-31';
 const FAIXAS_MENOS = [['ate_1000','Até R$ 1.000'],['ate_2000','Até R$ 2.000'],['ate_3000','Até R$ 3.000'],['ate_5000','Até R$ 5.000']];
 const FAIXAS_MAIS = [['ate_10000','Até R$ 10.000'],['ate_15000','Até R$ 15.000'],['ate_20000','Até R$ 20.000'],['mais_20000','Mais de R$ 20.000']];
 /* Estoque (cópia de 10/12/2026). e = entrada do catálogo, ep = entrada da proposta, pa = parcela catálogo, f = nº de fotos */
@@ -319,7 +321,7 @@ const foto = (c,j=0) => `f/${c.id}_${j}.jpg`;
 const economia = c => Math.max(0,c.e-c.ep);
 const hoje = new Date(); hoje.setHours(0,0,0,0);
 /* Último dia que o cliente pode escolher: hoje + JANELA_DIAS dias, sem contar os bloqueados (feriado/recesso). */
-const maxDe = l => { const d=new Date(hoje); for(let n=0,i=0; n<JANELA_DIAS && i<120; i++){ d.setDate(d.getDate()+1); if(DIAS_ESPECIAIS[ymd(d)] || !l.bloq.includes(ymd(d))) n++; } return d; };
+const maxDe = l => { const d=new Date(hoje); for(let n=0,i=0; n<JANELA_DIAS && i<120; i++){ d.setDate(d.getDate()+1); if(DIAS_ESPECIAIS[ymd(d)] || !l.bloq.includes(ymd(d))) n++; } if(LIBERADO_ATE){ const [y,m,dd]=LIBERADO_ATE.split('-').map(Number), lim=new Date(y,m-1,dd); if(lim>d) return lim; } return d; };
 const diaOk = (d,l) => d>=hoje && d<=maxDe(l) && (!!DIAS_ESPECIAIS[ymd(d)] || !l.bloq.includes(ymd(d))) && !!faixaH(d,l.hours);
 function horarios(d,l){ const f=faixaH(d,l.hours); if(!f) return []; const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b;}; const n=new Date(); const min=ymd(d)===ymd(n)?n.getHours()*60+n.getMinutes()+60:0; const o=[]; for(let x=m(f[0]);x<m(f[1]);x+=30) if(x>=min) o.push(`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`); return o; }
 
